@@ -82,7 +82,7 @@ Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y �
 
 ## 7. Journal
 
-- **2026-12-01/02** — 7 reels faits : `reel1_burda` (2:20), `reel2_isra_p1` / `p2` (1:56 / 1:48), `reel3_omar_p1`…`p4` (2:05 / 1:58 / 2:21 / 2:23). Bios Instagram et TikTok écrites. 7 **brouillons Metricool** créés, Instagram Reel + TikTok, chaque jour à **18:00 Casablanca** du 2 au 8 décembre (ids 450193173, 450193726, 450193754, 450193794, 450193830, 450193856, 450193881) : **à valider par l'utilisateur** pour qu'ils partent. Photo de profil : à téléverser par l'utilisateur. Projet déplacé dans son propre dépôt `MansourBarny/zad_coran` (retiré de `MansourBarny/main`).
+- **2026-12-01/02** — 7 reels faits : `reel1_burda` (2:20), `reel2_isra_p1` / `p2` (1:56 / 1:48), `reel3_omar_p1`…`p4` (2:05 / 1:58 / 2:21 / 2:23). Bios Instagram et TikTok écrites. 7 publications Metricool, Instagram Reel + TikTok, chaque jour à **18:00 Casablanca** du 2 au 8 décembre : créées en brouillon, puis **programmées** (draft=false) le 2026-12-02 sur demande explicite de l'utilisateur (« valide tout »). Ids actuels : 450211232 (burda, 2 déc.), 450211868 (isra p1, 3 déc.), 450211890 (isra p2, 4 déc.), 450211916 (omar p1, 5 déc.), 450211938 (omar p2, 6 déc.), 450211958 (omar p3, 7 déc.), 450211972 (omar p4, 8 déc.) — l'id change à chaque mise à jour, l'uuid reste. Photo de profil : à téléverser par l'utilisateur. Projet déplacé dans son propre dépôt `MansourBarny/zad_coran` (retiré de `MansourBarny/main`).
 
 ## 8. Prochaines étapes
 
