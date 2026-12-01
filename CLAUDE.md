@@ -1,0 +1,91 @@
+# CLAUDE.md — projet « zad_coran » (زادك للآخرة)
+
+Ce fichier est la mémoire du projet : Claude Code le lit automatiquement quand une session s'ouvre dans ce dossier (`C:\Users\Moi\Documents\zad_coran`). Le tenir à jour à la fin de chaque séance de travail (section « Journal »), puis commit + push.
+
+## 1. Objectif
+
+Mansour (l'utilisateur) publie des **reels islamiques animés** en arabe sur Instagram et TikTok (**@zad_coran**). Il fournit des audios (dawah, histoires de la Sîra et des Compagnons) qu'il a le droit d'utiliser ; Claude fabrique les reels, rédige les publications, les programme et aide à gérer les comptes, avec un but : **un maximum d'abonnés et de vues**.
+
+L'utilisateur écrit en français et veut **rapidité + qualité d'animation**. Il a donné l'autorisation d'installer des outils et de résoudre les problèmes sans demander. Ses demandes arrivent **dans Claude Code** (cette session ou une nouvelle). WhatsApp est abandonné (décision du 2026-12-02).
+
+## 2. Règles de contenu (non négociables)
+
+- Le **Prophète ﷺ n'est jamais dessiné** (ni visage, ni corps) : uniquement une **colonne de lumière (نور)** avec des étincelles (`NUR()` dans `engine/scenes.py`). Les **autres prophètes** (ex. Ibrahim) aussi en lumière (`LIGHT2`).
+- Les Compagnons et les autres personnages sont dessinés **sans visage** (tête couleur peau + barbe), style flat.
+- Style calqué sur la page Instagram `ta_ammull` : fond crème papier, grand titre arabe bordeaux (Noto Naskh Arabic Bold), mot-clé doré, pastille, illustration flat en bas, sous-titres mot par mot (mot prononcé en doré). Ne jamais copier leur nom ni leur logo.
+- Chaque reel porte le tag **`@zad_coran`** sous le titre. Un audio trop long est découpé en parties à des pauses naturelles ; la pastille de couverture et la ligne du tag affichent **« Part 1 », « Part 2 »…** ; les parties non finales se terminent par « يُتبَع في Part N… », la dernière par l'appel au partage (صدقة جارية).
+- Produire **un reel d'abord** et attendre la validation de l'utilisateur avant de rendre les autres d'un nouveau lot (sauf s'il dit le contraire).
+- Les sous-titres sont le texte **réellement prononcé** (dialecte égyptien compris), corrigé à la main : Whisper se trompe beaucoup en dialecte. Ne jamais attribuer au Prophète ﷺ des paroles qu'il n'a pas dites. Signaler à l'utilisateur les passages incertains.
+- Créditer la voix quand elle est connue (reel 1 : « 🎙️ د. هشام عصمت »). Les audios 2 et 3 semblent être du même orateur, à faire confirmer avant de créditer.
+
+## 3. Comptes, connecteurs et accès
+
+| Quoi | Détail |
+|---|---|
+| Instagram | `@zad_coran`, nom « Zad \| زادك للآخرة 📖 », bio écrite le 2026-12-02 |
+| TikTok | `@zad_coran`, nom « zad \| زادك للآخرة 📖 » (modifiable à partir du 7 déc. 2026), bio écrite le 2026-12-02 |
+| Photo de profil | `profile/avatar_warm.png` (personnage qui lit le Coran) ; à téléverser **par l'utilisateur** (le navigateur intégré ne peut pas envoyer de fichier) |
+| Metricool (connecteur) | marque **8499558**, fuseau **Africa/Casablanca**, Instagram + TikTok reliés ; outils `createScheduledPost`, `getScheduledPosts`, `getBestTimeToPostByNetwork`… |
+| Windsor.ai (connecteur) | relié ; actions Instagram (commentaires, réponses, publication par URL publique) |
+| Navigateur intégré | sessions Instagram et TikTok **déjà connectées** (profil persistant) ; pas connecté à GitHub |
+| GitHub | compte **MansourBarny** ; ce dépôt public = `https://github.com/MansourBarny/zad_coran` ; identifiants stockés par Git Credential Manager (un `git push` marche depuis le shell avec `GCM_INTERACTIVE=never`) ; `gh` n'est **pas** connecté. Le dépôt `MansourBarny/main` est un ancien projet de data science : ne pas y toucher |
+
+**Publication** : un classifieur de sécurité bloque la publication automatique tant que l'utilisateur n'a pas validé le contenu exact. Méthode qui marche : créer les posts Metricool en **brouillon** (`"draft": true`), puis l'utilisateur valide dans l'app Metricool, ou confirme dans le chat le texte exact et Claude les passe en programmés.
+
+## 4. Machine et outils
+
+- PC : i5-8250U (4 cœurs), 8 Go de RAM, pas de GPU, disque C: souvent presque plein (vérifier l'espace libre avant un gros rendu).
+- Python 3.12 : `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (paquets : playwright, numpy, pillow, opencv-python-headless).
+- FFmpeg 9.1 (winget) : trouvé automatiquement par `render.py` et `transcribe_cpp.ps1`.
+- Chrome système, utilisé par Playwright (`channel="chrome"`) ; ne pas télécharger les navigateurs Playwright (disque).
+- whisper.cpp + modèle `ggml-large-v3-turbo-q5_0.bin` : `%LOCALAPPDATA%\zad_tools\` (`whisper\whisper-cli.exe`, `models\`). faster-whisper ne marche pas sur cette machine (mémoire).
+- Git : `C:\Program Files\Git\cmd\git.exe` ; GitHub CLI : `C:\Program Files\GitHub CLI\gh.exe`.
+
+## 5. Arborescence
+
+```
+CLAUDE.md          ce fichier (mémoire du projet)
+STRATEGIE.md       stratégie de croissance et de publication
+publication.md     légendes / hashtags / planning du 1er lot
+reels/             vidéos finales 1080x1920 (H.264 30 i/s + AAC)
+covers/            couvertures (1re image de chaque reel)
+profile/           photos de profil
+memory/            notes de mémoire détaillées (une note = un sujet)
+engine/            le moteur
+  kit.js / kit.html   bibliothèque d'illustrations SVG (personnages, décors, Kaaba, Aqsa, nur, jardin…)
+  scenes.py           modèles de scènes (medina, desert, kaaba_scene, interior, garden, NUR, bubble, label…)
+  words.py            lecture du JSON whisper + découpage brut
+  build.py            alignement du texte corrigé sur les horodatages + découpage des sous-titres
+  reel1.py reel2.py reel3.py   définitions des reels (texte corrigé, parties, scènes)
+  prep.py             rend calques + textes avec Chrome -> work/<id>/assets + meta.json
+  render.py           anime et encode -> out/<id>.mp4
+  gallery.py          aperçu rapide de scènes (JSON -> PNG)
+  transcribe_cpp.ps1  transcription
+  specs/              specs JSON des reels déjà faits
+fonts/             polices (Noto Naskh Arabic, Amiri…)
+audio/  inbox/  work/  out/    ignorés par Git (sources et fichiers intermédiaires)
+```
+
+## 6. Fabriquer un reel à partir d'un nouvel audio
+
+1. Mettre l'audio dans `audio/audioN.mp3` (N = numéro suivant ; déjà utilisés : 1, 2, 3).
+2. Transcrire : `powershell -File engine\transcribe_cpp.ps1 N` (≈ 4 min par minute d'audio sur ce PC).
+3. Lire les phrases : `cd engine; python words.py N`. Corriger le texte, choisir les points de découpe en parties (≤ ~2:20 chacune, coupure sur un moment de suspense : chercher le temps exact d'un mot dans `load_words(N)`).
+4. Écrire `engine/reelN.py` sur le modèle de `reel3.py` : `SPANS` = (phrase_i, phrase_j, texte corrigé) ou (temps_s, temps_e, texte) ; `SCENES` = liste de {"s": temps audio de début, "items": …, "motes", "cam"} ; titre, sous-titre, pastille « Part N », tag, carte de fin. Puis `python reelN.py`.
+5. Préparer : `python engine\prep.py work\<id>.json` (depuis la racine du projet).
+6. Vérifier des images : `python engine\render.py <id> --frames 0,30,60` → `work/<id>/frame_*.jpg` (couverture à t=0 !).
+7. Rendre : `python engine\render.py <id>` (≈ 10 i/s ; lancer 2 rendus en parallèle avec `X264_THREADS=2`, `CV_THREADS=1`).
+8. Copier `out/<id>.mp4` dans `reels/`, extraire la couverture dans `covers/`, envoyer le fichier à l'utilisateur pour validation.
+9. Commit + push, puis brouillons Metricool avec le lien `https://raw.githubusercontent.com/MansourBarny/zad_coran/main/reels/<id>.mp4`.
+
+Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y ≈ 440-700, Naskh 66 px), illustration de y = 660 à 1920 (calque 1080x1200, fondu en haut, zoom lent 1.06→1.13 centré à y = 1000). Les étiquettes (`label`) se placent dans le ciel (y ≈ 300-470 du calque), jamais en bas (masquées par l'interface d'Instagram).
+
+## 7. Journal
+
+- **2026-12-01/02** — 7 reels faits : `reel1_burda` (2:20), `reel2_isra_p1` / `p2` (1:56 / 1:48), `reel3_omar_p1`…`p4` (2:05 / 1:58 / 2:21 / 2:23). Bios Instagram et TikTok écrites. 7 **brouillons Metricool** créés, Instagram Reel + TikTok, chaque jour à **18:00 Casablanca** du 2 au 8 décembre (ids 450193173, 450193726, 450193754, 450193794, 450193830, 450193856, 450193881) : **à valider par l'utilisateur** pour qu'ils partent. Photo de profil : à téléverser par l'utilisateur. Projet déplacé dans son propre dépôt `MansourBarny/zad_coran` (retiré de `MansourBarny/main`).
+
+## 8. Prochaines étapes
+
+- Vérifier dans Metricool (`getScheduledPosts`) que les 7 posts sont validés et publiés ; après 48 h, lire les statistiques et ajuster (heure, hooks, hashtags) — voir `STRATEGIE.md`.
+- Répondre aux commentaires (Windsor `reply_to_comment`, avec l'accord de l'utilisateur sur le ton et les modèles de réponse).
+- Nouveaux audios : l'utilisateur les envoie dans le chat ou les dépose dans `inbox/` → pipeline §6.

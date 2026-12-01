@@ -1,0 +1,8 @@
+# sources audio, travail intermédiaire et rendus bruts : pas dans Git
+audio/
+inbox/*
+!inbox/.gitkeep
+work/
+out/
+__pycache__/
+*.wav
