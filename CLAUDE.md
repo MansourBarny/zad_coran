@@ -87,7 +87,7 @@ Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y �
 À chaque nouvel audio, sans qu'il ait besoin de le redemander :
 1. Pipeline §6 (transcription, texte corrigé, découpage en Part, scènes, rendu), en respectant toutes les règles §2.
 2. Envoyer le 1er reel du lot pour validation, puis les autres.
-3. Rédiger les publications selon `STRATEGIE.md` (hook, appel au commentaire, 5 hashtags, premier commentaire, Part N/M), créer les posts Metricool en **brouillon**, et les passer en programmés (`updateScheduledPost`, `draft:false`, contenu complet) dès que l'utilisateur dit de valider. Garder le rythme : 1 par jour à 18:00 Casablanca, à la suite du dernier post programmé (`getScheduledPosts`) ; parties d'une série sur des jours consécutifs.
+3. Rédiger les publications selon `STRATEGIE.md` (hook, appel au commentaire, 5 hashtags, premier commentaire, Part N/M), créer les posts Metricool en **brouillon**, et les passer en programmés (`updateScheduledPost`, `draft:false`, contenu complet) dès que l'utilisateur dit de valider. Rythme : **2 par jour, 10:00 et 18:00 Casablanca** dès que la réserve le permet (règles dans `STRATEGIE.md`, Principes §1) ; vérifier d'abord les créneaux déjà pris avec `getScheduledPosts` ; les parties d'une série gardent leur créneau, sur des jours consécutifs.
 4. Copier les vidéos dans `reels/` et `covers/`, mettre à jour le journal §7, commit + push.
 5. Toujours se demander ce qui augmente les abonnés et les vues : meilleur hook dans les 3 premières secondes, sujet porteur, durée, heure. Le proposer.
 
