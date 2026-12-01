@@ -1,3 +1,4 @@
 - [Islamic reels style & rules](islamic-reels-style.md) — ta_ammull-style reels; Prophet ﷺ only as light; split long audios; one reel first for validation
 - [Project home & publishing](social-media-next-step.md) — repo MansourBarny/zad_coran (CLAUDE.md), Metricool drafts, WhatsApp abandoned
+- [Standing reels workflow](standing-reels-workflow.md) — every shared audio → reels → Metricool; maximise followers/views; analyses on request
 - [Machine constraints](machine-constraints.md) — weak laptop, 8 GB RAM, nearly full C:; use whisper.cpp + system Chrome

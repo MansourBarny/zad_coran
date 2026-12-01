@@ -80,6 +80,33 @@ audio/  inbox/  work/  out/    ignorés par Git (sources et fichiers intermédia
 
 Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y ≈ 440-700, Naskh 66 px), illustration de y = 660 à 1920 (calque 1080x1200, fondu en haut, zoom lent 1.06→1.13 centré à y = 1000). Les étiquettes (`label`) se placent dans le ciel (y ≈ 300-470 du calque), jamais en bas (masquées par l'interface d'Instagram).
 
+## 6 bis. Consigne permanente de l'utilisateur (2026-12-02)
+
+« Je vais te partager des audios et tu vas faire le même processus pour avoir des reels et les publier ; garde toujours les yeux sur **maximiser les abonnés et les vues** ; je te demanderai parfois des **analyses des comptes** pour voir quoi améliorer et choisir la stratégie la plus efficace. »
+
+À chaque nouvel audio, sans qu'il ait besoin de le redemander :
+1. Pipeline §6 (transcription, texte corrigé, découpage en Part, scènes, rendu), en respectant toutes les règles §2.
+2. Envoyer le 1er reel du lot pour validation, puis les autres.
+3. Rédiger les publications selon `STRATEGIE.md` (hook, appel au commentaire, 5 hashtags, premier commentaire, Part N/M), créer les posts Metricool en **brouillon**, et les passer en programmés (`updateScheduledPost`, `draft:false`, contenu complet) dès que l'utilisateur dit de valider. Garder le rythme : 1 par jour à 18:00 Casablanca, à la suite du dernier post programmé (`getScheduledPosts`) ; parties d'une série sur des jours consécutifs.
+4. Copier les vidéos dans `reels/` et `covers/`, mettre à jour le journal §7, commit + push.
+5. Toujours se demander ce qui augmente les abonnés et les vues : meilleur hook dans les 3 premières secondes, sujet porteur, durée, heure. Le proposer.
+
+## 6 ter. Analyse des comptes (à la demande)
+
+Outils : Metricool `getAnalyticsDataByMetrics` (brandId 8499558, from/to en ISO 8601 +01:00) ; Windsor `get_data` en complément (commentaires, messages).
+
+| But | Instagram | TikTok |
+|---|---|---|
+| Croissance | IGEV01 abonnés, IGEV43 gagnés, IGEV44 perdus | TKEV07 abonnés, TKEV16 gagnés, TKEV17 perdus, TKEV09 vues du profil |
+| Portée globale | IGEV05 vues, IGEV06 portée, IGEV23 vues des reels | TKEV02 vues, TKEV11 portée |
+| Par reel | IGRE02 date, IGRE03 texte, IGRE23 vues, IGRE11 portée, IGRE24 temps moyen, IGRE27 rétention, IGRE28 taux de vue >3 s, IGRE30 taux de skip <3 s, IGRE21 partages, IGRE12 enregistrements, IGRE07 commentaires, IGRE10 likes | TKPO02 date, TKPO05 texte, TKPO07 vues, TKPO11 portée, TKPO15 temps moyen, TKPO13 vidéo vue en entier, TKPO10 partages, TKPO09 commentaires, TKPO16 % For You, TKPO21 % recherche |
+| Audience | — | TKDC01/02 pays, TKDG01/02 genre |
+
+Méthode du rapport (à publier en artifact si l'utilisateur le veut) :
+1. Tableau par reel : vues, rétention / temps moyen, skip < 3 s, partages, enregistrements, abonnés gagnés sur la période.
+2. Diagnostic : un skip élevé signale un hook ou une couverture faible ; une rétention faible, une durée trop longue ou un milieu mou ; beaucoup de vues sans abonnés, un CTA ou un profil faibles ; peu de partages, un sujet pas assez émouvant ou utile.
+3. Décisions concrètes et chiffrées : heure, durée cible, type de sujet, hook, hashtags, fréquence. Les reporter dans `STRATEGIE.md` (section « Apprentissages ») et dans le journal.
+
 ## 7. Journal
 
 - **2026-12-01/02** — 7 reels faits : `reel1_burda` (2:20), `reel2_isra_p1` / `p2` (1:56 / 1:48), `reel3_omar_p1`…`p4` (2:05 / 1:58 / 2:21 / 2:23). Bios Instagram et TikTok écrites. 7 publications Metricool, Instagram Reel + TikTok, chaque jour à **18:00 Casablanca** du 2 au 8 décembre : créées en brouillon, puis **programmées** (draft=false) le 2026-12-02 sur demande explicite de l'utilisateur (« valide tout »). Ids actuels : 450211232 (burda, 2 déc.), 450211868 (isra p1, 3 déc.), 450211890 (isra p2, 4 déc.), 450211916 (omar p1, 5 déc.), 450211938 (omar p2, 6 déc.), 450211958 (omar p3, 7 déc.), 450211972 (omar p4, 8 déc.) — l'id change à chaque mise à jour, l'uuid reste. Photo de profil : à téléverser par l'utilisateur. Projet déplacé dans son propre dépôt `MansourBarny/zad_coran` (retiré de `MansourBarny/main`).

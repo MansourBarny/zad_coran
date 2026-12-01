@@ -33,6 +33,12 @@
 - **Analyse** : chaque semaine, lire vues, rétention, partages et abonnements par reel dans Metricool ; garder le type de hook et de sujet qui marche, ajuster l'heure.
 - **À éviter** : republier le même reel, plus de 5 hashtags, des liens dans les légendes, la musique sur les reels de Coran ou de hadith.
 
+## Apprentissages (à compléter après chaque analyse)
+
+| Date | Constat (chiffres) | Décision |
+|---|---|---|
+| 2026-12-02 | Compte neuf, aucune donnée encore | 1 reel par jour à 18:00 ; séries en parties consécutives ; 5 hashtags ; premier commentaire épinglé |
+
 ## Idées pour la suite
 
 - Formats courts (< 60 s) extraits des moments forts d'une série, en « teasers ».
