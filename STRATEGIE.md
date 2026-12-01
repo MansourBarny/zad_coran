@@ -2,7 +2,13 @@
 
 ## Principes
 
-1. **Régularité** : 1 reel par jour, tous les jours, à **18:00 heure de Casablanca**, soit 20:00 à La Mecque et 19:00 au Caire, le prime time du monde arabe. Selon Metricool, 18 h est un pic sur TikTok (≈ 10 h) et le second pic sur Instagram. Quand la réserve de reels dépasse 10, passer à 2 par jour (10:00 et 18:00).
+1. **Rythme : 2 reels par jour dès que la réserve le permet** (décision du 2026-12-02, validée par l'utilisateur) :
+   - **10:00** heure de Casablanca (12:00 à La Mecque) : le 1er pic Instagram selon Metricool, et un pic TikTok ;
+   - **18:00** heure de Casablanca (20:00 à La Mecque, 19:00 au Caire) : le prime time du monde arabe, le pic TikTok, et le 2e pic Instagram.
+
+   Pourquoi : un compte neuf grandit surtout par la distribution aux non-abonnés, donc plus de reels de qualité = plus de chances qu'un reel décolle. Pas plus de 2 par jour (au-delà, les reels se cannibalisent et la qualité baisse). Si la réserve tombe sous 4 reels d'avance, revenir à 1 par jour (18:00) plutôt que de laisser un jour vide : la régularité prime.
+
+   Organisation : les deux créneaux portent deux séries indépendantes. Une série garde son créneau et ses parties se suivent jour après jour au même horaire. Une même série n'a jamais deux parties le même jour. Les reels isolés comblent les trous. Le lot du 2 au 8 décembre reste à 18:00 ; les nouveaux reels remplissent d'abord les créneaux de **10:00** libres, puis continuent sur les deux créneaux après le 8 décembre.
 2. **Séries** : les histoires en plusieurs parties créent l'habitude de revenir et poussent à s'abonner (« Part 2 demain »). Publier les parties les jours qui se suivent, jamais en sautant un jour.
 3. **Vendredi** : le jour le plus fort pour le contenu islamique ; y placer les reels de dhikr ou de jannah, avec « جمعة مباركة ».
 4. **Les 3 premières secondes** : le titre-hook est déjà dans l'image (couverture = 1re image). Les légendes commencent par une question ou un fait surprenant.
@@ -38,6 +44,7 @@
 | Date | Constat (chiffres) | Décision |
 |---|---|---|
 | 2026-12-02 | Compte neuf, aucune donnée encore | 1 reel par jour à 18:00 ; séries en parties consécutives ; 5 hashtags ; premier commentaire épinglé |
+| 2026-12-02 | De nouveaux audios arrivent | Passage à 2 reels par jour (10:00 + 18:00) dès que la réserve le permet ; à réévaluer avec la 1re analyse (vues et abonnés par créneau) |
 
 ## Idées pour la suite
 
