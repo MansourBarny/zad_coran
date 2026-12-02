@@ -2,6 +2,8 @@
 
 Ce fichier est la mémoire du projet : Claude Code le lit automatiquement quand une session s'ouvre dans ce dossier (`C:\Users\Moi\Documents\zad_coran`). Le tenir à jour à la fin de chaque séance de travail (section « Journal »), puis commit + push.
 
+**Git (décision de l'utilisateur, 2026-12-02)** : chaque commit est fusionné dans `main` et poussé **sans redemander**, y compris quand la session travaille sur une branche `claude/…` (avance rapide de la branche vers `main`).
+
 ## 1. Objectif
 
 Mansour (l'utilisateur) publie des **reels islamiques animés** en arabe sur Instagram et TikTok (**@zad_coran**). Il fournit des audios (dawah, histoires de la Sîra et des Compagnons) qu'il a le droit d'utiliser ; Claude fabrique les reels, rédige les publications, les programme et aide à gérer les comptes, avec un but : **un maximum d'abonnés et de vues**.
