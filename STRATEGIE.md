@@ -45,6 +45,7 @@
 |---|---|---|
 | 2026-12-02 | Compte neuf, aucune donnée encore | 1 reel par jour à 18:00 ; séries en parties consécutives ; 5 hashtags ; premier commentaire épinglé |
 | 2026-12-02 | De nouveaux audios arrivent | Passage à 2 reels par jour (10:00 + 18:00) dès que la réserve le permet ; à réévaluer avec la 1re analyse (vues et abonnés par créneau) |
+| 2026-12-02 | Facebook et YouTube reliés ; une légende corrigée 4 min avant le départ a dû être reprise à la main sur 3 réseaux | 4 réseaux à chaque post, mêmes créneaux (séries cohérentes) ; légendes figées avant programmation, aucune retouche dans les 15 min avant le départ (détail : `CLAUDE.md` §6 quater) |
 
 ## Idées pour la suite
 

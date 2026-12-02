@@ -28,7 +28,7 @@ L'utilisateur écrit en français et veut **rapidité + qualité d'animation**. 
 | TikTok | `@zad_coran`, nom « zad \| زادك للآخرة 📖 » (modifiable à partir du 7 déc. 2026), bio écrite le 2026-12-02 |
 | Photo de profil | `profile/avatar_warm.png` (personnage qui lit le Coran) ; à téléverser **par l'utilisateur** (le navigateur intégré ne peut pas envoyer de fichier) |
 | Metricool (connecteur) | marque **8499558**, fuseau **Africa/Casablanca**, Instagram + TikTok + **Facebook** (page « zadcoran », id 1490199200841363) + **YouTube** (chaîne UCekilu7K1Z7RvCUfxnoHxXw), reliés le 2026-12-02 ; outils `createScheduledPost`, `getScheduledPosts`, `getBestTimeToPostByNetwork`… |
-| Windsor.ai (connecteur) | relié ; actions Instagram (commentaires, réponses, publication par URL publique) |
+| Windsor.ai (connecteur) | relié ; actions Instagram (commentaires, réponses, publication immédiate par URL publique, suppression) et Facebook (posts, reels **≤ 90 s seulement**, suppression) ; **ne modifie pas la légende d'un reel publié** |
 | Facebook | page **zadcoran** (id 1490199200841363), créée par l'utilisateur et reliée à Metricool le 2026-12-02 ; publication en `facebookData: {"type":"REEL"}` |
 | YouTube | chaîne **UCekilu7K1Z7RvCUfxnoHxXw**, reliée à Metricool par l'utilisateur le 2026-12-02 ; publication en Short : `youtubeData: {"title": hook + Part N/M + « \| thème » (≤ 100 car.), "type":"short", "privacy":"public", "tags":[5 mots-clés], "category":"EDUCATION", "madeForKids":false, "isAiGeneratedContent":false}` (illustrations flat, pas de contenu réaliste à déclarer). Un Short doit durer ≤ 3 min |
 | Navigateur intégré | sessions Instagram et TikTok **déjà connectées** (profil persistant) ; pas connecté à GitHub |
@@ -95,9 +95,23 @@ Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y �
 4. Copier les vidéos dans `reels/` et `covers/`, mettre à jour le journal §7, commit + push.
 5. Toujours se demander ce qui augmente les abonnés et les vues : meilleur hook dans les 3 premières secondes, sujet porteur, durée, heure. Le proposer.
 
+## 6 quater. Leçons du premier lot (2026-12-02) — à appliquer à chaque publication
+
+1. **Une légende se fige avant d'être programmée.** Texte, mentions, crédits : tout est tranché avec l'utilisateur **avant** `draft:false`. Le 2 déc., une décision prise 4 min avant le départ (retirer un crédit) a obligé l'utilisateur à corriger trois réseaux à la main.
+2. **Metricool verrouille un post dès son heure de départ** (erreur 409 « already being published ») : plus de modification ni d'annulation. Toute retouche se fait **au moins 15 min avant** ; vérifier l'heure réelle (`date -u`) avant de toucher un post proche de son créneau.
+3. **Durée réelle de publication** (reel de 2:20) : Facebook et TikTok ≈ 5 min, Instagram plus de 10 min. Tant que le statut est `PUBLISHING`, **ne pas recréer le post** (risque de doublon) ; ne le refaire que s'il passe en `FAILED`.
+4. **Après publication, aucune API ne change une légende de reel** (ni Metricool, ni Windsor). Instagram et Facebook : l'utilisateur la modifie à la main (« … » → Modifier). TikTok : non modifiable, seule issue = supprimer et republier. Une erreur de légende sur TikTok coûte donc la vidéo.
+5. **Nouveau réseau relié** : l'ajouter à tous les posts encore `PENDING` (`updateScheduledPost`, contenu complet + `facebookData` / `youtubeData`) ; pour un post trop proche du départ, créer un post séparé pour ce seul réseau sur un créneau libre (Burda YouTube, 14:00).
+6. **Avant de dire « publié » ou « pas publié »**, lire le statut par réseau dans `getScheduledPosts` (`PENDING` / `PUBLISHING` / `PUBLISHED` + `publicUrl`). L'utilisateur croyait le Burda non publié alors qu'il était en cours.
+7. **Demande ambiguë** (« le répertoire, son auteur est Hicham ») : chercher d'abord l'endroit exact (dépôt + légendes Metricool), le montrer, puis agir. L'utilisateur veut que les reels apparaissent comme le travail de @zad_coran.
+8. **« Valide, tu as mes permissions »** = passer directement en programmé (`draft:false`) ; ça a fonctionné le 2 déc. sans blocage. Dire après coup ce qui a été programmé, réseau par réseau.
+9. **Heure de Casablanca** : le 2026-12-02, Casablanca = **UTC+0** (vérifié : `creationDate` Metricool = `date -u`). Utiliser cet offset dans les dates ISO tant que ce n'est pas revérifié.
+
+Les leçons **de performance** (heures, hooks, durée, hashtags) viendront de la première analyse, 48 h après les premières publications : elles iront dans `STRATEGIE.md`, section « Apprentissages ».
+
 ## 6 ter. Analyse des comptes (à la demande)
 
-Outils : Metricool `getAnalyticsDataByMetrics` (brandId 8499558, from/to en ISO 8601 +01:00) ; Windsor `get_data` en complément (commentaires, messages).
+Outils : Metricool `getAnalyticsDataByMetrics` (brandId 8499558, from/to en ISO 8601 avec l'offset réel de Casablanca : +00:00 le 2026-12-02, voir §6 quater point 9) ; Windsor `get_data` en complément (commentaires, messages).
 
 | But | Instagram | TikTok |
 |---|---|---|
