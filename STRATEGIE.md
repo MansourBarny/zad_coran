@@ -46,6 +46,7 @@
 | 2026-12-02 | Compte neuf, aucune donnée encore | 1 reel par jour à 18:00 ; séries en parties consécutives ; 5 hashtags ; premier commentaire épinglé |
 | 2026-12-02 | De nouveaux audios arrivent | Passage à 2 reels par jour (10:00 + 18:00) dès que la réserve le permet ; à réévaluer avec la 1re analyse (vues et abonnés par créneau) |
 | 2026-12-02 | Facebook et YouTube reliés ; une légende corrigée 4 min avant le départ a dû être reprise à la main sur 3 réseaux | 4 réseaux à chaque post, mêmes créneaux (séries cohérentes) ; légendes figées avant programmation, aucune retouche dans les 15 min avant le départ (détail : `CLAUDE.md` §6 quater) |
+| 2026-12-03 | 1re lecture (Windsor, 2 reels publiés le 2 déc.) : **Burda** IG 571 vues / portée 414 / temps moyen 22 s sur 2:20 (16 %) / skip <3 s 52 % / 8 partages ; TikTok 558 vues, 15,6 s, vu en entier 2 %, +4 abonnés. **Omar P1** IG 108 vues (moins d'heures en ligne), skip 73 %, 15 s sur 2:05 ; TikTok 359 vues, 14,4 s, vu en entier 4,6 %, +3 abonnés. Compte IG : 810 vues le 2 déc., 74 % hors abonnés, 107 abonnés ; TikTok 6 abonnés | **La durée tue la rétention** (≈ 12-16 % regardés). Nouveaux reels : **≤ 60 s** (idéal 30-45 s), parties plus courtes ; **ouvrir sur la phrase la plus forte** (cold open) et du mouvement dès l'image 0, objectif skip < 40 % ; tester le format « clip sur fond » (18-40 s) sur les créneaux de 10:00 ; garder les CTA de partage (partages ≈ 1,4 % des vues, bon signal) et ajouter des CTA de dhikr à écrire en commentaire |
 
 ## Idées pour la suite
 
