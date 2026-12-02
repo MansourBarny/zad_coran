@@ -25,8 +25,9 @@ L'utilisateur écrit en français et veut **rapidité + qualité d'animation**. 
 | Instagram | `@zad_coran`, nom « Zad \| زادك للآخرة 📖 », bio écrite le 2026-12-02 |
 | TikTok | `@zad_coran`, nom « zad \| زادك للآخرة 📖 » (modifiable à partir du 7 déc. 2026), bio écrite le 2026-12-02 |
 | Photo de profil | `profile/avatar_warm.png` (personnage qui lit le Coran) ; à téléverser **par l'utilisateur** (le navigateur intégré ne peut pas envoyer de fichier) |
-| Metricool (connecteur) | marque **8499558**, fuseau **Africa/Casablanca**, Instagram + TikTok reliés ; outils `createScheduledPost`, `getScheduledPosts`, `getBestTimeToPostByNetwork`… |
+| Metricool (connecteur) | marque **8499558**, fuseau **Africa/Casablanca**, Instagram + TikTok + **Facebook** (page « zadcoran », id 1490199200841363, reliée le 2026-12-02) ; outils `createScheduledPost`, `getScheduledPosts`, `getBestTimeToPostByNetwork`… |
 | Windsor.ai (connecteur) | relié ; actions Instagram (commentaires, réponses, publication par URL publique) |
+| Facebook | page **zadcoran** (id 1490199200841363), créée par l'utilisateur et reliée à Metricool le 2026-12-02 ; publication en `facebookData: {"type":"REEL"}` |
 | Navigateur intégré | sessions Instagram et TikTok **déjà connectées** (profil persistant) ; pas connecté à GitHub |
 | GitHub | compte **MansourBarny** ; ce dépôt public = `https://github.com/MansourBarny/zad_coran` ; identifiants stockés par Git Credential Manager (un `git push` marche depuis le shell avec `GCM_INTERACTIVE=never`) ; `gh` n'est **pas** connecté. Le dépôt `MansourBarny/main` est un ancien projet de data science : ne pas y toucher |
 
@@ -87,7 +88,7 @@ Mise en page : 1080x1920 ; titre en haut (≈ y 120-430), tag, sous-titres (y �
 À chaque nouvel audio, sans qu'il ait besoin de le redemander :
 1. Pipeline §6 (transcription, texte corrigé, découpage en Part, scènes, rendu), en respectant toutes les règles §2.
 2. Envoyer le 1er reel du lot pour validation, puis les autres.
-3. Rédiger les publications selon `STRATEGIE.md` (hook, appel au commentaire, 5 hashtags, premier commentaire, Part N/M), créer les posts Metricool en **brouillon**, et les passer en programmés (`updateScheduledPost`, `draft:false`, contenu complet) dès que l'utilisateur dit de valider. Rythme : **2 par jour, 10:00 et 18:00 Casablanca** dès que la réserve le permet (règles dans `STRATEGIE.md`, Principes §1) ; vérifier d'abord les créneaux déjà pris avec `getScheduledPosts` ; les parties d'une série gardent leur créneau, sur des jours consécutifs.
+3. Rédiger les publications selon `STRATEGIE.md` (hook, appel au commentaire, 5 hashtags, premier commentaire, Part N/M), créer les posts Metricool en **brouillon** sur **Instagram + TikTok + Facebook** (Reel), et les passer en programmés (`updateScheduledPost`, `draft:false`, contenu complet) dès que l'utilisateur dit de valider. Rythme : **2 par jour, 10:00 et 18:00 Casablanca** dès que la réserve le permet (règles dans `STRATEGIE.md`, Principes §1) ; vérifier d'abord les créneaux déjà pris avec `getScheduledPosts` ; les parties d'une série gardent leur créneau, sur des jours consécutifs.
 4. Copier les vidéos dans `reels/` et `covers/`, mettre à jour le journal §7, commit + push.
 5. Toujours se demander ce qui augmente les abonnés et les vues : meilleur hook dans les 3 premières secondes, sujet porteur, durée, heure. Le proposer.
 
@@ -110,6 +111,7 @@ Méthode du rapport (à publier en artifact si l'utilisateur le veut) :
 ## 7. Journal
 
 - **2026-12-01/02** — 7 reels faits : `reel1_burda` (2:20), `reel2_isra_p1` / `p2` (1:56 / 1:48), `reel3_omar_p1`…`p4` (2:05 / 1:58 / 2:21 / 2:23). Bios Instagram et TikTok écrites. 7 publications Metricool, Instagram Reel + TikTok, chaque jour à **18:00 Casablanca** du 2 au 8 décembre : créées en brouillon, puis **programmées** (draft=false) le 2026-12-02 sur demande explicite de l'utilisateur (« valide tout »). Puis, à la demande de l'utilisateur (« débute par 2 reels… valide »), **reprogrammées à 2 par jour** le 2026-12-02 : burda mer 2 déc. 10:00 (id 450227650) · omar p1 mer 2 déc. 18:00 (450227672) · isra p1 jeu 3 déc. 10:00 (450227696) · omar p2 jeu 3 déc. 18:00 (450227717) · isra p2 ven 4 déc. **13:00**, après la prière du vendredi (450227743) · omar p3 ven 4 déc. 18:00 (450227767) · omar p4 sam 5 déc. 18:00 (450227784). L'id change à chaque mise à jour, l'uuid reste. **Créneaux libres** à remplir avec les nouveaux audios : sam 5 déc. 10:00, puis 10:00 et 18:00 à partir du dim 6 déc. Photo de profil : téléversée par l'utilisateur le 2026-12-02 (« done »). Projet déplacé dans son propre dépôt `MansourBarny/zad_coran` (retiré de `MansourBarny/main`).
+- **2026-12-02** — Page Facebook **zadcoran** reliée à Metricool par l'utilisateur ; sur sa demande (« fais la meilleure programmation et valide »), **Facebook Reel ajouté aux 7 posts**, mêmes textes et mêmes créneaux qu'Instagram et TikTok. Nouveaux id : burda 450704098 · omar p1 450704385 · isra p1 450704471 · omar p2 450704536 · isra p2 450704602 · omar p3 450704677 · omar p4 450704788. Question ouverte : l'utilisateur veut « être l'auteur » ; le seul nom tiers est le crédit de voix « 🎙️ د. هشام عصمت » dans la légende Burda, laissé tel quel en attendant sa décision (ne jamais le remplacer par le nom de l'utilisateur : la voix n'est pas la sienne).
 
 ## 8. Prochaines étapes
 
