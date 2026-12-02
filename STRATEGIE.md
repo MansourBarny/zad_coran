@@ -35,7 +35,8 @@
 - **Épingler** en haut du profil le Part 1 de chaque série, plus le reel qui marche le mieux.
 - **Stories** : repartager chaque reel en story avec un sondage ou une question (« هل تعرف القصة؟ »).
 - **Highlights** Instagram : un par série (« عمر »، « الإسراء »، « السيرة »).
-- **Croisement TikTok ↔ Instagram ↔ Facebook** : mêmes reels, mêmes heures, même légende ; Facebook en Reel (page zadcoran, reliée le 2026-12-02). Tout nouveau post Metricool porte les trois réseaux.
+- **Croisement TikTok ↔ Instagram ↔ Facebook ↔ YouTube** : mêmes reels, mêmes heures, même légende ; Facebook en Reel, YouTube en Short (reliés le 2026-12-02). Tout nouveau post Metricool porte les quatre réseaux.
+- **YouTube Shorts** : le titre compte pour la recherche (YouTube est aussi un moteur de recherche) : hook + « Part N/M » + « | thème » (قصص الصحابة، السيرة النبوية…) ; 5 tags de mots-clés recherchés ; premier commentaire « اشترك في القناة » plutôt que « تابِع @zad_coran ». À ajuster d'après les statistiques après une semaine.
 - **Analyse** : chaque semaine, lire vues, rétention, partages et abonnements par reel dans Metricool ; garder le type de hook et de sujet qui marche, ajuster l'heure.
 - **À éviter** : republier le même reel, plus de 5 hashtags, des liens dans les légendes, la musique sur les reels de Coran ou de hadith.
 
