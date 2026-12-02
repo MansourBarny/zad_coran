@@ -21,7 +21,6 @@
 
 💬 <appel au commentaire : formule à écrire (صلى الله عليه وسلم، رضي الله عن عمر…) ou question>
 ⏭️ / 🔁 <suite demain / partage = صدقة جارية>
-🎙️ <crédit de la voix si connu>
 #hashtag1 #hashtag2 #hashtag3 #hashtag4 #زاد
 ```
 
