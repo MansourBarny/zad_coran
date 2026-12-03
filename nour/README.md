@@ -10,7 +10,7 @@ d'abonnés et de vues.
 Le sujet vit dans le dépôt `zad_coran` parce que ce dépôt est **public** : Metricool publie à partir d'une
 URL `raw.githubusercontent.com`, ce qu'un dépôt privé ne permet pas.
 
-État au 2026-12-03 : 3 reels rendus, profil rédigé, **en attente de validation par l'utilisateur**. La
+État au 2026-12-03 : 3 reels rendus et **validés par l'utilisateur**, profil rédigé. La
 stratégie de publication vient après la validation (demande de l'utilisateur).
 
 ## Pour reprendre le fil
@@ -134,11 +134,10 @@ l'utilisateur les veut).
 
 - **2026-12-03** — Comptes créés par l'utilisateur, @ = `nourun.alaa.nour`, traduction choisie :
   arabe + anglais. Moteur écrit (`engine/nour.py`, `engine/layers.js`), 3 reels rendus, deux photos de
-  profil, textes de profil (`profil.md`). En attente de validation.
+  profil, textes de profil (`profil.md`). **Reels validés par l'utilisateur** (« c bon ») le même jour.
 
 ## Prochaines étapes
 
-1. Utilisateur : regarder les 3 reels et valider (ou demander des retouches : hook, fond, taille du texte).
 2. Utilisateur : choisir la photo de profil, coller les textes de `profil.md`, relier les comptes à
    Metricool (une nouvelle marque, distincte de zad_coran).
 3. Claude : stratégie de publication (heures, rythme, légendes, hashtags) une fois les reels validés.
