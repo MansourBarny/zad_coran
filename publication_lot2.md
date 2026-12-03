@@ -1,4 +1,4 @@
-# Lot 2 — reels « clip sur fond » (brouillons de légendes, à valider)
+# Lot 2 — reels « clip sur fond » (légendes définitives)
 
 Règles : pas de crédit de voix ; 5 hashtags ; un CTA de commentaire + un CTA de partage.
 
@@ -34,4 +34,4 @@ Premier commentaire : « الحديث في صحيح البخاري ومسلم ع
 #التواضع #الكبر #مواعظ #قصص_إسلامية #زاد
 ```
 
-Créneaux proposés (libres) : reel5_tawhid sam. 5 déc. 10:00 · reel4_nima dim. 6 déc. 10:00 · reel6_kibr lun. 7 déc. 10:00 (Instagram + TikTok + Facebook + YouTube).
+**Programmé le 3 déc.** (calendrier par plateforme, voir CLAUDE.md journal) : Nima TikTok+YouTube jeu 3 à 12:00, IG+FB dim 6 à 10:00 · Tawhid TikTok+YouTube ven 4 à 12:00, IG+FB sam 5 à 10:00 · Kibr TikTok+YouTube sam 5 à 10:00, IG+FB dim 6 à 18:00.

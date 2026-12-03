@@ -13,6 +13,18 @@
 3. **Vendredi** : le jour le plus fort pour le contenu islamique ; y placer les reels de dhikr ou de jannah, avec « جمعة مباركة ».
 4. **Les 3 premières secondes** : le titre-hook est déjà dans l'image (couverture = 1re image). Les légendes commencent par une question ou un fait surprenant.
 
+## Rythme par plateforme (décision du 2026-12-03, données Metricool « meilleurs horaires »)
+
+Chaque réseau a son propre calendrier ; une même vidéo peut sortir à des heures différentes selon le réseau. Les parties d'une série restent sur des jours consécutifs **sur chaque réseau**.
+
+| Réseau | Fréquence | Heures (Casablanca) | Pourquoi |
+|---|---|---|---|
+| Instagram + Facebook (un seul post Metricool) | 2 par jour | 10:00 et 18:00 | pic IG/FB à 10-12 h ; au-delà de 2 par jour, les reels se cannibalisent |
+| TikTok | 2 à 3 par jour | 10:00, 12:00, 18:00 | TikTok récompense le volume ; pics à 10, 12 et 18 h |
+| YouTube Shorts | 2 à 3 par jour | 10:00, 12:00, **16:00** | pic YouTube à 16 h (puis 10 h) |
+
+Les clips courts (« clip sur fond », < 45 s) passent d'abord sur TikTok et YouTube (test plus rapide), puis 1 à 2 jours après sur Instagram et Facebook.
+
 ## Modèle de légende
 
 ```
