@@ -10,7 +10,7 @@ par image (mot récité en doré) -> encodage H.264 + AAC.
 import json, math, os, re, subprocess, sys, pathlib, hashlib
 import numpy as np
 import cv2
-from PIL import Image, ImageFont
+from PIL import Image
 
 NOUR = pathlib.Path(__file__).resolve().parent.parent
 ROOT = NOUR.parent
@@ -615,7 +615,8 @@ def main():
     n = int(round(dur * FPS))
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{FW}x{FH}",
                             "-r", str(FPS), "-i", "-", "-i", str(wav), "-t", f"{dur:.3f}",
-                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "7M", "-bufsize", "14M",
+                            "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", str(out)],
                            stdin=subprocess.PIPE)
     for k in range(n):
