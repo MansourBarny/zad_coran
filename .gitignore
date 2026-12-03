@@ -6,3 +6,7 @@ work/
 out/
 __pycache__/
 *.wav
+
+# nour : téléchargements et intermédiaires
+nour/cache/
+nour/work/

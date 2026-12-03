@@ -1,0 +1,10 @@
+{
+  "id": "nour1_muminun",
+  "reciter_id": 97, "reciter_ar": "ياسر الدوسري", "reciter_en": "Yasser Al-Dosari",
+  "chapter": 23, "from": 115, "to": 118,
+  "surah_label": "سورة المؤمنون · الآيات ١١٥ – ١١٨",
+  "hook": {"ar": [["هل ظننتَ أنك خُلقتَ ", "w"], ["عبثًا", "g"], ["؟", "w"]],
+           "en": "Did you think you were created without purpose?"},
+  "bg": {"id": 4148, "res": 2160, "cx": 0.5, "mode": "pingpong", "speed": 0.6,
+         "dim": 0.66, "eq": "eq=saturation=1.05:contrast=1.04", "zoom1": 1.08}
+}

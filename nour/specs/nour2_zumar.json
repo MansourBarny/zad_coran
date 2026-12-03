@@ -1,0 +1,41 @@
+{
+  "id": "nour2_zumar",
+  "reciter_id": 7,
+  "reciter_ar": "مشاري راشد العفاسي",
+  "reciter_en": "Mishary Alafasy",
+  "chapter": 39,
+  "from": 53,
+  "to": 53,
+  "surah_label": "سورة الزمر · الآية ٥٣",
+  "hook": {
+    "ar": [
+      [
+        "مهما كثُرت ",
+        "w"
+      ],
+      [
+        "ذنوبك",
+        "g"
+      ],
+      [
+        "… اسمع هذه الآية",
+        "w"
+      ]
+    ],
+    "en": "No matter how many your sins… listen to this verse"
+  },
+  "bg": {
+    "id": 2846,
+    "res": 1080,
+    "cx": 0.47,
+    "mode": "linear",
+    "speed": 1.0,
+    "dim": 0.5,
+    "eq": "eq=saturation=0.9:contrast=1.05",
+    "blur": 0.8,
+    "zoom1": 1.06
+  },
+  "breaks": [
+    "53:11"
+  ]
+}

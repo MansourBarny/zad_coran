@@ -10,6 +10,8 @@ Mansour (l'utilisateur) publie des **reels islamiques animés** en arabe sur Ins
 
 L'utilisateur écrit en français et veut **rapidité + qualité d'animation**. Il a donné l'autorisation d'installer des outils et de résoudre les problèmes sans demander. Ses demandes arrivent **dans Claude Code** (cette session ou une nouvelle). WhatsApp est abandonné (décision du 2026-12-02).
 
+**Projet frère (2026-12-03) : `@nourun.alaa.nour` (نورٌ على نور)**, des reels de récitation du Coran (texte du mushaf surligné mot par mot, traduction anglaise, grands récitateurs) sur de nouveaux comptes Instagram, TikTok, Facebook et YouTube. Tout est dans **`nour/`** : son `README.md` dit où en est le sujet et comment fabriquer un reel (moteur propre, `nour/engine/nour.py`). Il vit ici parce que ce dépôt est public (URL raw pour Metricool).
+
 ## 2. Règles de contenu (non négociables)
 
 - Le **Prophète ﷺ n'est jamais dessiné** (ni visage, ni corps) : uniquement une **colonne de lumière (نور)** avec des étincelles (`NUR()` dans `engine/scenes.py`). Les **autres prophètes** (ex. Ibrahim) aussi en lumière (`LIGHT2`).
