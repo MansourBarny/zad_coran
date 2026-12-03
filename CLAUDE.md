@@ -141,8 +141,11 @@ Quand l'utilisateur envoie des **vidéos** (extraits de cheikhs, autorisation ob
 - **2026-12-02 (10:03)** — Sur demande de l'utilisateur, **tout crédit de voix supprimé** : règle §2 remplacée, modèle de légende de `STRATEGIE.md` corrigé, ligne retirée du Short YouTube Burda (14:00, nouvel id 450724132). Le reel Burda d'Instagram, TikTok et Facebook était déjà en cours de publication (10:00) avec la ligne : à retirer à la main par l'utilisateur sur Instagram et Facebook ; TikTok ne permet pas de modifier une légende publiée. Suite : Facebook (reel 1773249397111123) et TikTok (vidéo 7714646010110233876) publiés vers 10:05 puis réglés par l'utilisateur (« c bon pour tiktok et facebook ») ; Instagram sorti ensuite ; l'utilisateur a retiré la ligne sur les trois réseaux (« c bon pour les 3 »).
 
 - **2026-12-03** — 3 reels « clip sur fond » (cheikh Chaarawi, vidéos fournies par l'utilisateur) : `reel4_nima` (0:18, « سرٌّ يجعل النعمة تطرق بابك »), `reel5_tawhid` (0:28, « كلمة واحدة تُدخلك الجنة »), `reel6_kibr` (0:40, « رسالة لكل من تغيّر »). Passages de sous-titres incertains : reel4 « مش ممكن تروح / وتعلّم يا ابني / حبّها عنده », reel5 6,5-8,9 s laissé sans sous-titre. Pas encore programmés dans Metricool.
+- **2026-12-03** — Analyse détaillée des comptes (J+1) : `analyses/2026-12-03-analyse-comptes.md`. **Windsor Instagram déconnecté** (mot de passe changé : lien de reconnexion via `show_connected_accounts`) ; navigateur intégré **déconnecté** d'Instagram et de TikTok ; Omar P1 absent du flux public YouTube ; la légende TikTok du Burda contiendrait encore le crédit de voix (à vérifier dans l'app).
 
 ## 8. Prochaines étapes
+
+- Appliquer le plan de `analyses/2026-12-03-analyse-comptes.md` §7 (ouverture choc, 45-75 s, mots-clés, appel à l'action dans la vidéo) aux prochains reels ; prochaine analyse le 9 déc.
 
 - Vérifier dans Metricool (`getScheduledPosts`) que les 7 posts sont validés et publiés ; après 48 h, lire les statistiques et ajuster (heure, hooks, hashtags) — voir `STRATEGIE.md`.
 - Répondre aux commentaires (Windsor `reply_to_comment`, avec l'accord de l'utilisateur sur le ton et les modèles de réponse).
