@@ -130,7 +130,7 @@ def cut_audio(spec, url, vts, words, wdir):
     wav = wdir / "audio.wav"
     # -ss/-t AVANT -i : la frise des filtres (fondu) part alors du début de l'extrait
     sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-t", f"{rec:.3f}", "-i", str(mp3),
-        "-af", f"afade=t=out:st={max(0, rec - 0.45):.3f}:d=0.45,apad=pad_dur={END_CARD}",
+        "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={max(0, rec - 0.45):.3f}:d=0.45,apad=pad_dur={END_CARD}",
         "-ar", "44100", "-ac", "2", str(wav)])
     for w in words:
         w["segs"] = [(max(0.0, s - t0), e - t0) for s, e in w["segs"]]

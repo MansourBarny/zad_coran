@@ -115,6 +115,10 @@ l'utilisateur les veut).
   l'enveloppe sonore : les frontières de mots tombent sur les silences (Abdul Basit) et les madd longs
   (Yasser, « لَآ » tenu 4 s).
 - Les largeurs de mots se mesurent dans Chromium (PIL les surestime avec cette police).
+- **Débit vidéo plafonné à 7 Mb/s** : un ciel étoilé à CRF 18 donnait 102 Mo pour 55 s, au-delà de la
+  limite de 100 Mo par fichier de GitHub (et donc de l'URL raw pour Metricool).
+- **Volume normalisé à -14 LUFS** : les enregistrements vont de -11 (Yasser) à -17 LUFS (Abdul Basit) ;
+  sans normalisation, un reel sur trois paraît bien plus faible que les autres.
 
 ## Droits
 
