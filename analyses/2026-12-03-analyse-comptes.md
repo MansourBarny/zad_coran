@@ -58,7 +58,7 @@ Sources de vues TikTok : **94-96 % « Pour toi »**, 0 % recherche, 0 % abonnés
 
 - **Windsor Instagram déconnecté** (changement de mot de passe) : plus de statistiques Instagram ni de réponses aux commentaires tant qu'il n'est pas reconnecté.
 - **Navigateur intégré déconnecté** d'Instagram et de TikTok.
-- **YouTube** : la chaîne affiche 2 vidéos, mais le flux public ne montre que le Burda. Il faut vérifier Omar P1 dans Metricool.
+- ~~YouTube : Omar P1 absent du flux public~~ → **vérifié dans Metricool : publié** (`XdYFkn0BOEI`), le flux public était juste en retard.
 - **TikTok Burda** : la légende lue par Windsor contient encore « 🎙️ د. هشام عصمت » (données peut-être en cache). À vérifier dans l'app.
 - **Noms incohérents** : YouTube « Zad coran » (chaîne de 2018 réutilisée), Facebook « ZadCoran », Instagram/TikTok « Zad | زادك للآخرة 📖 ».
 
@@ -72,7 +72,7 @@ Sources de vues TikTok : **94-96 % « Pour toi »**, 0 % recherche, 0 % abonnés
    - Objectif : **≥ 55 % des spectateurs encore là à 3 s** (37-40 % aujourd'hui).
 2. **Durée : 45 à 75 s par reel.** Découper chaque audio en plus de parties (un audio de 2:20 donne 2 à 3 parties). Plus de publications par audio et un meilleur taux de complétion. Objectif : temps moyen ≥ 40 %, vu en entier ≥ 15 %.
 3. **Tester le format « clip sur fond »** (18-40 s) sur les créneaux de 10:00 et comparer à l'animé de 18:00 sur une semaine.
-4. **Reconnecter Windsor Instagram** et se reconnecter dans le navigateur, puis vérifier Omar P1 sur YouTube et la légende TikTok du Burda.
+4. **Reconnecter Windsor Instagram** et se reconnecter dans le navigateur, puis vérifier la légende TikTok du Burda.
 
 ### Semaines 1-2
 5. **Appel à l'action dans la vidéo** (dernières 3 s : « اكتب … في التعليقات » / « أرسلها لمن تحب »), premier commentaire épinglé, réponse à tous les commentaires dans la 1re heure.
