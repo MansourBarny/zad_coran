@@ -69,8 +69,8 @@ Pourquoi ces heures : TikTok (le réseau qui rapporte) a ses pics à 10, 12 et 1
 Kibr à 18:00 le dimanche, d'où 12 / 15 / 20 h ce jour-là pour garder 2 h entre deux posts. Lundi, un créneau
 (14:00 ou 15:00) reste libre pour un nouveau contenu.
 
-Instagram (à la main) : dim. 12:00 P1 · 15:00 P2 · 20:00 P3 ; lun. 10:00 P4 · 18:00 P5. Nima (10:00) et Kibr (18:00)
-sont encore dans Metricool avec Instagram : ils partiront seuls si Instagram est reconnecté, sinon à poster à la main.
+Instagram (à la main) : programme refait le 2026-12-05 à 19:05, voir `instagram_manuel.md` (Nima lun. 14:00, Kibr
+mar. 10:00 ; Instagram retiré des posts Metricool Nima et Kibr, qui restent sur Facebook dim. 10:00 et 18:00).
 
 ## Part 2 — `reels/reel7_khandaq_p2.mp4` (1:04)
 
