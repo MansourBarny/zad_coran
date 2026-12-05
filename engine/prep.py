@@ -75,7 +75,9 @@ def prep(spec_path, pg):
     meta["title"] = []
     for li, line in enumerate(spec["title"]):
         name = f"title{li}.png"
-        info = text_img(pg, A / name, {"words": [line], "size": spec.get("title_size", 118), "width": 1040, "lh": 1.3, "pad": 14, "color": MAROON})
+        hl = [w for (l, w) in spec.get("title_hl", []) if l == li]
+        words = line.split(" ") if hl else [line]
+        info = text_img(pg, A / name, {"words": words, "highlight": hl, "size": spec.get("title_size", 118), "width": 1040, "lh": 1.3, "pad": 14, "color": MAROON, "hcolor": GOLD})
         meta["title"].append({"png": name, "h": info["h"]})
     if spec.get("tag"):
         info = text_img(pg, A / "tag.png", {"words": [spec["tag"]], "size": 36, "width": 1000, "lh": 1.25, "pad": 4,
@@ -112,7 +114,13 @@ def prep(spec_path, pg):
 
 if __name__ == "__main__":
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="chrome")
+        try:  # PC : Chrome système ; session cloud : Chromium préinstallé
+            b = p.chromium.launch(channel="chrome")
+        except Exception:
+            try:
+                b = p.chromium.launch()
+            except Exception:  # session cloud : navigateur préinstallé
+                b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
         pg = b.new_page(viewport={"width": W, "height": H})
         pg.goto((ROOT / "kit.html").as_uri())
         pg.evaluate("document.fonts.load('700 40px Naskh')")

@@ -248,6 +248,8 @@ const OUT = {
   woman: { robe: C.black, head: 'hijab', hc: C.black, skin: '#D9A57B', female: true },
   woman2: { robe: '#6A3A34', head: 'hijab', hc: '#E7D9C2', skin: '#D9A57B', female: true },
   woman3: { robe: '#4E5A47', head: 'hijab', hc: '#3A4236', skin: '#C98E64', female: true },
+  persian: { robe: '#4F6A8A', bisht: '#7A3B32', trim: C.gold, head: 'turban', hc: '#E9D9B4', beard: '#5A3A26', skin: '#D9A57B' },
+  quraysh: { robe: '#7A2F2A', bisht: '#2E2420', trim: C.gold, head: 'ghutra', hc: '#E8D9C0', check: true, beard: '#2B201A', skin: '#C98E64' },
   child: { robe: C.white, head: 'kufi', hc: C.white, skin: '#D9A57B' },
   child2: { robe: '#D7C6A6', head: 'none', hair: '#3B2A20', skin: '#C98E64' },
 };
@@ -293,6 +295,8 @@ function person(o) {
     hug: [[-1, [[-40, sy + 80], [10, sy + 84]]], [1, [[40, sy + 80], [-6, sy + 92]]]],
     sad: [[-1, [[-50, sy + 60], [-14, sy + 0]]], [1, [[62, sy + 90], [56, sy + 142]]]],
     sit: [[-1, [[-66, sy + 70], [-34, sy + 128]]], [1, [[66, sy + 70], [34, sy + 128]]]],
+    dig: [[-1, [[-30, sy + 60], [46, sy + 70]]], [1, [[80, sy + 60], [70, sy + 64]]]],
+    haul: [[-1, [[-70, sy + 40], [-50, sy - 20]]], [1, [[62, sy + 90], [56, sy + 142]]]],
     sitdua: [[-1, [[-70, sy + 92], [-32, sy + 50]], 1], [1, [[70, sy + 92], [32, sy + 50]], 1]],
     carry: [[-1, [[-62, sy + 90], [-56, sy + 142]]], [1, [[64, sy + 40], [40, sy - 2]]]],
   }[o.arms || pose] || [];
@@ -308,6 +312,9 @@ function person(o) {
   if (o.hold === 'bowl') item = bowl({ x: 136, y: sy + 76, s: .6 });
   if (o.hold === 'coin') item = `<circle cx="126" cy="${sy + 56}" r="10" fill="#E6C46C" stroke="#C9A24D" stroke-width="3"/>`;
   if (o.hold === 'sword') item = `<path d="M-34 ${sy + 118}L30 ${sy + 222}" stroke="#4A3020" stroke-width="12" stroke-linecap="round"/><path d="M-44 ${sy + 104}L-30 ${sy + 124}" stroke="${C.gold}" stroke-width="8" stroke-linecap="round"/><path d="M-52 ${sy + 118}L-24 ${sy + 104}" stroke="${C.gold}" stroke-width="6" stroke-linecap="round"/>`;
+  if (o.hold === 'basket') item = basket({ x: -54, y: sy - 4, s: .7 });
+  if (o.hold === 'spear') item = `<path d="M60 ${sy + 150}L70 ${sy - 160}" stroke="#5A3820" stroke-width="7" stroke-linecap="round"/><path d="M62 ${sy - 160}L71 ${sy - 196}L80 ${sy - 158}Z" fill="#8C8A86"/>`;
+  if (o.hold === 'stone') item = hunger({ x: 0, y: sy + 120, s: .8 });
   if (o.hold === 'staff') item = `<path d="M-60 ${sy + 120}L-64 0" stroke="${C.wood}" stroke-width="8" stroke-linecap="round"/>`;
   if (o.hold === 'sack') item = `<path d="M10 ${sy - 10}Q60 ${sy - 60} 96 ${sy - 10}Q110 ${sy + 50} 60 ${sy + 70}Q10 ${sy + 60} 10 ${sy - 10}Z" fill="#B99A6A"/><path d="M30 ${sy - 30}Q60 ${sy - 20} 86 ${sy - 30}" stroke="#8E7448" stroke-width="5" fill="none"/>`;
   const armsSvg = A.map(a => arm(a[0], a[1], a[2])).join('');
@@ -467,8 +474,82 @@ function gems(o) {
 
 function streaks(o) { const R = rng(o.seed || 9); let s = ''; for (let i = 0; i < (o.n || 9); i++) { const x = R() * W, y = o.y0 + R() * (o.y1 - o.y0), l = 80 + R() * 160; s += `<path d="M${x} ${y}h${l}" stroke="${o.color || '#FFF4D2'}" stroke-opacity="${.35 + R() * .4}" stroke-width="${3 + R() * 4}" stroke-linecap="round"/>`; } return s; }
 
+
+// ---------------------------------------------------------------- Khandaq (tranchée, chantier, cuisine de Jabir, coalisés)
+function trench(o) { // fossé vu de face : bord arrière, paroi, fond sombre, talus de terre
+  const y = o.y || 900, d = o.d || 120, R = rng(o.seed || 21); let top = `M-20 ${y}`, bot = `M-20 ${y + d}`;
+  for (let x = -20; x <= W + 20; x += 60) { top += `L${x} ${y + (R() - .5) * 10}`; }
+  let s = '';
+  if (o.part !== 'front') {
+  s += `<rect x="0" y="${y}" width="${W}" height="${H - y}" fill="${o.ground || C.sand3}"/>`;
+  s += `<path d="M-20 ${y}H${W + 20}V${y + d}H-20Z" fill="#7A5236"/><path d="M-20 ${y}H${W + 20}V${y + d * .45}H-20Z" fill="#94663F"/>`;
+  s += `<path d="M-20 ${y + d * .78}H${W + 20}V${y + d}H-20Z" fill="#5C3C27"/>`;
+  for (let i = 0; i < 14; i++) { const x = R() * W, yy = y + 10 + R() * d * .6; s += `<path d="M${x} ${yy}l${10 + R() * 26} ${6 + R() * 10}" stroke="#000" stroke-opacity=".12" stroke-width="4" stroke-linecap="round"/>`; }
+  }
+  if (o.part === 'back') return s;
+  // talus de terre retirée, devant (part:'front' = à dessiner après les personnages)
+  let m = `M-20 ${y + d + 40}`; for (let x = -20; x <= W + 40; x += 90) m += `Q${x + 45} ${y + d - 10 - R() * 30} ${x + 90} ${y + d + 30}`;
+  s += `<path d="${m}V${H}H-20Z" fill="#B88B5C"/><path d="${m}" stroke="#A27748" stroke-width="6" fill="none"/>`;
+  return s;
+}
+function pickaxe(o) { // poignée tenue en (x,y) ; tourne autour de ce point
+  const s = o.s || 1, r = o.rot || -30;
+  return `<g transform="translate(${o.x} ${o.y}) rotate(${r}) scale(${o.flip ? -s : s} ${s})"><path d="M0 0L0 -170" stroke="${C.wood}" stroke-width="12" stroke-linecap="round"/><path d="M-70 -150Q0 -196 70 -150Q0 -176 -70 -150Z" fill="#6E6A66" stroke="#55514D" stroke-width="10" stroke-linejoin="round"/><rect x="-10" y="-178" width="20" height="26" rx="4" fill="#4E4A46"/></g>`;
+}
+function shovel(o) {
+  const s = o.s || 1, r = o.rot || 20;
+  return `<g transform="translate(${o.x} ${o.y}) rotate(${r}) scale(${s})"><path d="M0 0L0 -150" stroke="${C.wood}" stroke-width="10" stroke-linecap="round"/><path d="M-26 -150H26L22 -210Q0 -232 -22 -210Z" fill="#7C7670"/></g>`;
+}
+function basket(o) { // couffin de terre porté sur l'épaule
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><path d="M-54 -40Q0 -96 54 -40Z" fill="#9C6B3F"/><path d="M-60 -40H60L46 10H-46Z" fill="#B88B52"/><path d="M-60 -40H60L46 10H-46Z" fill="none" stroke="#8A6236" stroke-width="5"/><path d="M-50 -20H50M-48 -4H48" stroke="#8A6236" stroke-width="3"/></g>`;
+}
+function dust(o) { // nuage de poussière (coup de pioche)
+  const R = rng(o.seed || 5), s = o.s || 1; let c = '';
+  for (let i = 0; i < (o.n || 7); i++) c += `<circle cx="${(R() - .5) * 120}" cy="${-R() * 60}" r="${14 + R() * 22}" fill="${o.color || '#D9BE95'}" opacity="${.45 + R() * .4}"/>`;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})">${c}</g>`;
+}
+function boulder(o) { // le gros rocher blanc du fossé
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><ellipse cx="0" cy="4" rx="150" ry="18" fill="#000" opacity=".15"/><path d="M-140 0Q-150 -80 -90 -120Q-20 -160 60 -130Q140 -100 145 -20L140 0Z" fill="#E9E3D8"/><path d="M60 -130Q140 -100 145 -20L140 0H40Q90 -60 60 -130Z" fill="#000" opacity=".08"/>${o.crack ? `<path d="M-10 -140L6 -96L-14 -60L10 -20L-4 0" stroke="#7A6E60" stroke-width="5" fill="none" stroke-linejoin="round"/>` : ''}</g>`;
+}
+function fire(o) { // flammes (animer avec flicker)
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><path d="M-46 0Q-60 -50 -20 -86Q-24 -50 0 -40Q-6 -96 30 -120Q22 -70 50 -50Q60 -20 46 0Z" fill="#E8853A"/><path d="M-26 0Q-34 -34 -6 -58Q-4 -30 14 -26Q16 -54 30 -66Q34 -30 30 0Z" fill="#F6C150"/><path d="M-60 6H60" stroke="#5A3820" stroke-width="12" stroke-linecap="round"/><path d="M-50 12L50 -4M-50 -4L50 12" stroke="#6E4A2C" stroke-width="10" stroke-linecap="round"/></g>`;
+}
+function pot(o) { // marmite (برمة) sur trois pierres
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><ellipse cx="-70" cy="-6" rx="26" ry="16" fill="#8C8076"/><ellipse cx="70" cy="-6" rx="26" ry="16" fill="#8C8076"/><path d="M-96 -150Q-110 -40 -40 -20H40Q110 -40 96 -150Z" fill="#4A3A32"/><path d="M40 -20Q110 -40 96 -150H60Q78 -60 40 -20Z" fill="#000" opacity=".15"/><ellipse cx="0" cy="-150" rx="104" ry="24" fill="#3A2C26"/><ellipse cx="0" cy="-152" rx="88" ry="16" fill="#C98E4E"/><path d="M-104 -150Q-124 -146 -122 -126M104 -150Q124 -146 122 -126" stroke="#3A2C26" stroke-width="8" fill="none"/></g>`;
+}
+function steam(o) {
+  const s = o.s || 1; let c = '';
+  for (const [dx, h] of [[-40, 120], [0, 150], [40, 110]]) c += `<path d="M${dx} 0q-20 ${-h * .25} 0 ${-h * .5}t0 ${-h * .5}" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})">${c}</g>`;
+}
+function oven(o) { // four de terre (tannour) et pains
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><path d="M-110 0Q-120 -170 0 -180Q120 -170 110 0Z" fill="#B97A4C"/><path d="M40 -176Q120 -160 110 0H60Q80 -100 40 -176Z" fill="#000" opacity=".12"/><path d="M-46 0V-60Q-46 -96 0 -96Q46 -96 46 -60V0Z" fill="#3A2216"/><path d="M-34 0V-52Q-34 -80 0 -80Q34 -80 34 -52V0Z" fill="#F29A3E" opacity=".85"/><g fill="#E2B36E" stroke="#B8823F" stroke-width="3"><ellipse cx="-150" cy="-12" rx="40" ry="14"/><ellipse cx="-150" cy="-30" rx="40" ry="14"/><ellipse cx="150" cy="-12" rx="40" ry="14"/></g></g>`;
+}
+function banner(o) { // étendard des coalisés
+  const s = o.s || 1, col = o.color || '#8E2F2A';
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><path d="M0 0V-300" stroke="${C.woodDk}" stroke-width="8" stroke-linecap="round"/><path d="M4 -296Q60 -310 110 -290Q90 -262 110 -236Q60 -250 4 -236Z" fill="${col}"/><circle cx="0" cy="-304" r="8" fill="${C.gold}"/></g>`;
+}
+function spears(o) { // forêt de lances derrière une foule
+  const R = rng(o.seed || 8); let c = '';
+  for (let i = 0; i < (o.n || 14); i++) { const x = o.x0 + R() * (o.x1 - o.x0), y = o.y + R() * 30, h = 160 + R() * 70, a = (R() - .5) * 8; c += `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0V${-h}" stroke="#5A3820" stroke-width="5"/><path d="M-8 ${-h}L0 ${-h - 30}L8 ${-h}Z" fill="#8C8A86"/></g>`; }
+  return c;
+}
+function hunger(o) { // pierre nouée sur le ventre (les compagnons affamés)
+  const s = o.s || 1;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="24" fill="#9A9288"/><ellipse cx="-8" cy="-6" rx="14" ry="8" fill="#B5ADA2"/><path d="M-70 -4Q0 14 70 -4" stroke="#C9B48A" stroke-width="10" fill="none"/></g>`;
+}
+function bigtext(o) { // grand mot dans le ciel (ouverture)
+  const fs = o.fs || 96;
+  return `<g transform="translate(${o.x || 540} ${o.y})"><text x="0" y="0" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${fs}" direction="rtl" fill="${o.stroke || '#FFFDF8'}" stroke="${o.stroke || '#FFFDF8'}" stroke-width="${fs * .16}" stroke-linejoin="round">${o.text}</text><text x="0" y="0" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${fs}" direction="rtl" fill="${o.color || C.maroon}">${o.text}</text></g>`;
+}
+
 // ---------------------------------------------------------------- registry
-const KIT = { sky, sunglow, sun, moon, stars, cloud, birds, mountains, dune, ground, floor, palm, bush, rocks, house, oldMosque, haram, mataf, kaaba, interior, windowArch, lantern, glow, rays, rug, tent, camel, sheep, flock, bubble, label, coins, bag, bowl, cloth, book, stamp, person, hands, crowd, nabawi, well, grave, market, nur, sparkles, aqsa, arc, buraq, plane, stonewall, ring, rope, tree, sapling, river, flowers, palace, goldwall, gems, streaks };
+const KIT = { sky, sunglow, sun, moon, stars, cloud, birds, mountains, dune, ground, floor, palm, bush, rocks, house, oldMosque, haram, mataf, kaaba, interior, windowArch, lantern, glow, rays, rug, tent, camel, sheep, flock, bubble, label, coins, bag, bowl, cloth, book, stamp, person, hands, crowd, nabawi, well, grave, market, nur, sparkles, aqsa, arc, buraq, plane, stonewall, ring, rope, tree, sapling, river, flowers, palace, goldwall, gems, streaks, trench, pickaxe, shovel, basket, dust, boulder, fire, pot, steam, oven, banner, spears, hunger, bigtext };
 function itemSVG(it) { const f = KIT[it.k]; if (!f) throw new Error('unknown item ' + it.k); return f(it); }
 
 // Render a list of items into the stage at panel size; returns tight bbox (panel coords)

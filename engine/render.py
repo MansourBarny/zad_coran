@@ -122,6 +122,17 @@ class Reel:
             self.bg.paste(im, ((FW - im.width) // 2, y - 4), im)
             y += im.height - 2
         self.y_after_title = y + 6
+        self.fx = sorted(self.spec.get("fx", []), key=lambda e: e["t"])
+        self.progress = self.spec.get("progress", False)
+        self.cap_pop = self.spec.get("cap_pop", 0.0)
+        self.title_anim = self.spec.get("title_anim", 0.0)  # durée de l'installation du titre (s)
+        if self.title_anim:
+            self.bg_plain = Image.fromarray(bg.clip(0, 255).astype(np.uint8), "RGB")
+            self.title_imgs = []
+            y = self.spec.get("title_y", 120)
+            for t in self.meta["title"]:
+                im = ld(t["png"]); self.title_imgs.append((im, y)); y += int(im.height * 0.86)
+            self.tag_img = (ld(self.meta["tag"]["png"]), y - 4) if self.meta.get("tag") else None
         # ---- panel fade mask (only the top band needs blending)
         self.fade = fade = self.spec.get("fade", 120)
         xx_ = np.linspace(0, 1, fade)
@@ -217,6 +228,35 @@ class Reel:
             if k < 1:
                 sc = 0.55 + 0.45 * ease_out(k) + 0.07 * math.sin(k * math.pi)
             alpha = min(1, k * 2) * (1 - ease((tl - t1) / 0.3) if tl > t1 else 1)
+        elif t == "slide":  # entrée depuis un côté, avec arrêt amorti
+            k = ease_out((tl - an.get("at", 0.0)) / an.get("d", 0.6))
+            if tl < an.get("at", 0.0):
+                k = 0.0
+            dx = (1 - k) * an.get("dx", 0); dy = (1 - k) * an.get("dy", 0)
+            if an.get("fade", True):
+                alpha = min(1.0, k * 3)
+            if an.get("bob"):
+                dy += math.sin(w) * amp
+        elif t in ("swing", "dig", "puff"):  # cycle de travail : levée lente, frappe rapide (phase 0.72-0.82)
+            q = (ts / per + ph / (2 * math.pi)) % 1.0
+            if q < 0.72:
+                g = ease(q / 0.72)                      # 0 -> 1 : on lève l'outil
+            elif q < 0.82:
+                g = 1 - ease_out((q - 0.72) / 0.10)     # 1 -> 0 : frappe
+            else:
+                g = 0.0
+            if t == "swing":                            # outil : rotation autour de la poignée
+                ang = an.get("a0", 25) - g * an.get("a", 70)
+            elif t == "dig":                            # corps : se redresse en levant, plonge à la frappe
+                dy = -g * amp * 0.5 + (amp if 0.72 <= q < 0.9 else 0) * math.sin(math.pi * min(1, (q - 0.72) / 0.18))
+            else:                                       # poussière : jaillit à l'impact puis s'efface
+                u = (q - 0.80) % 1.0
+                if u > 0.45:
+                    return
+                k = u / 0.45
+                sc = 0.6 + 0.6 * ease_out(k); alpha = (1 - k) ** 1.5; dy = -30 * k
+        elif t == "tremble":  # peur, colère : tremblement court
+            dx = math.sin(ts * 47) * amp * 0.6; dy = math.sin(ts * 31 + 1) * amp * 0.4
         elif t == "rise":
             k = ease_out((tl - an.get("at", 0.3)) / 0.8)
             dy = (1 - k) * an.get("a", 60); alpha = k
@@ -235,6 +275,24 @@ class Reel:
             out = self.xform(im, ang, sc, fx, fy, px, py)
         self.paste_clip(panel, with_alpha(out, alpha), int(bx + ix), int(by + iy))
 
+    def fx_at(self, at):
+        """effets globaux : secousse, zoom « coup de poing », éclair (temps audio)"""
+        dz = sx = sy = fl = 0.0; col = (255, 246, 224)
+        for e in self.fx:
+            u = at - e["t"]; d = e.get("d", 0.4)
+            if u < 0 or u > d:
+                continue
+            k = 1 - u / d
+            if e["k"] == "shake":
+                a = e.get("a", 12) * k
+                sx += a * math.sin(u * 63); sy += a * 0.7 * math.sin(u * 51 + 1.7)
+            elif e["k"] == "punch":
+                q = u / d  # montée rapide (25 %), retour amorti
+                dz += e.get("z", 0.07) * (ease_out(q / 0.25) if q < 0.25 else 1 - ease((q - 0.25) / 0.75))
+            elif e["k"] == "flash":
+                fl = max(fl, e.get("a", 0.5) * (k ** 2)); col = tuple(e.get("color", col))
+        return dz, sx, sy, fl, col
+
     def panel(self, sc, at):
         ts, tl = at, at - sc["s"]
         parts = sc["parts"]
@@ -252,12 +310,20 @@ class Reel:
         z0, z1 = cam.get("z0", 1.06), cam.get("z1", 1.13)
         k = ease(tl / (dur + 0.6))
         z = z0 + (z1 - z0) * k
+        if cam.get("kick"):  # départ de scène : zoom rapide qui se pose
+            kz, kd = cam["kick"]
+            z += kz * (1 - ease_out(tl / kd))
+        dz, sx, sy, _, _ = self.fx_at(at)
+        z += dz
         fx, fy = cam.get("fx", 540), cam.get("fy", 1000)
         panx = cam.get("pan", 0) * (k - 0.5)
         w, h = PW / z, PH / z
         x0 = min(max(0, fx - (fx / PW) * w + panx), PW - w)
         y0 = min(max(0, fy - (fy / PH) * h), PH - h)
-        M = np.array([[z, 0, -x0 * z], [0, z, -y0 * z]], np.float32)
+        if cam.get("px1") is not None:  # travelling horizontal du point visé
+            fx2 = cam.get("px0", fx) + (cam["px1"] - cam.get("px0", fx)) * ease(min(1, tl / cam.get("pd", dur)))
+            x0 = min(max(0, fx2 - w / 2), PW - w)
+        M = np.array([[z, 0, -x0 * z + sx], [0, z, -y0 * z + sy]], np.float32)
         out = cv2.warpAffine(np.asarray(p.convert("RGB")), M, (PW, FH - PANEL_Y), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return Image.fromarray(out)
 
@@ -271,7 +337,18 @@ class Reel:
     # ------------------------------------------------------------ frame
     def frame(self, vt):
         at = vt - self.lead + self.a0
-        f = self.bg.copy()
+        if self.title_anim and vt < self.title_anim + 0.3:
+            f = self.bg_plain.copy()
+            for li, (im, y) in enumerate(self.title_imgs):
+                k = ease_out((vt - 0.07 * li) / self.title_anim) if vt > 0.07 * li else 0.0
+                sc = 1.13 - 0.13 * k + 0.025 * math.sin(math.pi * k)
+                im2 = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BILINEAR)
+                f.paste(im2, ((FW - im2.width) // 2, y - (im2.height - im.height) // 2), im2)
+            if self.tag_img:
+                im, y = self.tag_img
+                f.paste(im, ((FW - im.width) // 2, y), im)
+        else:
+            f = self.bg.copy()
         i = self.scene_at(at)
         sc = self.scenes[i]
         XF = 0.55
@@ -283,7 +360,7 @@ class Reel:
         f.paste(self.bg_band, (0, PANEL_Y), self.pmask_inv)
         ya = self.y_after_title
         k = 1 - ease((vt - (self.lead - 0.35)) / 0.45)
-        if k > 0 and self.sub is not None:
+        if k > 0 and self.sub is not None and self.lead > 0:  # ouverture à froid (lead 0) : sous-titre réservé à la couverture
             s = with_alpha(self.sub, k)
             f.paste(s, ((FW - s.width) // 2, ya), s)
             if self.pill is not None:
@@ -292,7 +369,7 @@ class Reel:
         cap_top, cap_bot = ya, PANEL_Y + 40
         if vt >= self.lead - 0.1 and at <= self.a1:
             for c in self.caps:
-                if c["s"] - 0.05 <= at < c["hide"]:
+                if (c["s"] - 0.05 <= at or (c["s"] < self.spec.get("cap_full", -1) and c is self.caps[0])) and at < c["hide"]:
                     out_k = 1 - ease((at - (c["hide"] - 0.18)) / 0.18)
                     oy = cap_top + max(0, ((cap_bot - cap_top) - c["h"]) // 2)
                     ox = (FW - c["w"]) // 2
@@ -300,20 +377,48 @@ class Reel:
                     for wi, wd in enumerate(c["words"]):
                         if wd["s"] <= at:
                             cur = wi
+                    full = c["s"] < self.spec.get("cap_full", -1)  # accroche : phrase entière dès l'image 0
                     for wi, wd in enumerate(c["words"]):
-                        if at < wd["s"] - 0.02:
+                        if at < wd["s"] - 0.02 and not full:
                             continue
                         x0, y0, cn, ch = c["crops"][wi]
-                        kin = ease_out((at - wd["s"] + 0.02) / 0.16)
+                        kin = 1.0 if full else ease_out((at - wd["s"] + 0.02) / 0.16)
                         im = ch if wi == cur and at < wd["e"] + 0.25 else cn
                         im = with_alpha(im, kin * out_k)
-                        f.paste(im, (ox + x0, oy + y0 + int((1 - kin) * 14)), im)
+                        u = (at - wd["s"]) / 0.22
+                        if self.cap_pop and wi == cur and 0 <= u < 1:  # le mot prononcé « saute »
+                            sc = 1 + self.cap_pop * math.sin(math.pi * u)
+                            im2 = im.resize((int(im.width * sc), int(im.height * sc)), Image.BILINEAR)
+                            f.paste(im2, (ox + x0 - (im2.width - im.width) // 2, oy + y0 - (im2.height - im.height) // 2), im2)
+                        else:
+                            f.paste(im, (ox + x0, oy + y0 + int((1 - kin) * 14)), im)
         if self.end and at > self.a1 - 0.2:
             k = ease_out((at - self.a1 + 0.2) / 0.6)
             l1, l2 = with_alpha(self.end[0], k), with_alpha(self.end[1], k)
             oy = ya + 20 + int((1 - k) * 20)
             f.paste(l1, ((FW - l1.width) // 2, oy), l1)
             f.paste(l2, ((FW - l2.width) // 2, oy + l1.height - 6), l2)
+        _, _, _, fl, col = self.fx_at(at)
+        if fl > 0.01:
+            f = Image.blend(f, Image.new("RGB", f.size, col), fl)
+        if self.progress:  # barre de progression fine en haut (donne envie d'aller au bout)
+            from PIL import ImageDraw
+            d = ImageDraw.Draw(f)
+            d.rectangle((0, 0, FW, 9), fill=(226, 208, 182))
+            d.rectangle((FW - int(FW * min(1, vt / self.T)), 0, FW, 9), fill=(192, 138, 62))
+        return f
+
+    def cover(self):
+        """couverture : titre + sous-titre + pastille sur la scène d'ouverture (ou cover_at)"""
+        at = self.spec.get("cover_at", self.a0)
+        f = self.bg.copy()
+        f.paste(self.panel(self.scenes[self.scene_at(at)], at), (0, PANEL_Y))
+        f.paste(self.bg_band, (0, PANEL_Y), self.pmask_inv)
+        ya = self.y_after_title
+        if self.sub is not None:
+            f.paste(self.sub, ((FW - self.sub.width) // 2, ya), self.sub)
+            if self.pill is not None:
+                f.paste(self.pill, ((FW - self.pill.width) // 2, ya + self.sub.height + 10), self.pill)
         return f
 
 
@@ -321,6 +426,9 @@ def main():
     rid = sys.argv[1]
     args = sys.argv[2:]
     R = Reel(rid)
+    if "--cover" in args:
+        out = ROOT / "covers" / f"{rid}_cover.jpg"
+        R.cover().save(out, quality=92); print("cover ->", out); return
     if "--frames" in args:
         ts = [float(x) for x in args[args.index("--frames") + 1].split(",")]
         for t in ts:

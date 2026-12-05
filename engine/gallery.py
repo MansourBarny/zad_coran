@@ -6,7 +6,10 @@ ROOT = pathlib.Path(__file__).resolve().parent
 scenes = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")
+    try:
+        b = p.chromium.launch(channel="chrome")
+    except Exception:
+        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
     pg = b.new_page(viewport={"width": 1080, "height": 1200})
     pg.goto((ROOT / "kit.html").as_uri()); pg.wait_for_timeout(300)
     pg.evaluate("document.fonts.ready")

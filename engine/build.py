@@ -112,3 +112,27 @@ def write_spec(spec):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(spec, ensure_ascii=False, indent=0), encoding="utf-8")
     return p
+
+
+def make_cut(src, segs, out, gap=0.10):
+    """Audio monté pour une ouverture à froid : enchaîne des segments (s, e) de audio<src>
+    -> audio/audio<out>.mp3 + audio<out>.words.json (horodatages recalés).
+    Renvoie le temps de début de chaque segment dans l'audio monté."""
+    import subprocess
+    d = json.loads((ROOT / "audio" / f"audio{src}.words.json").read_text(encoding="utf-8"))
+    words, starts, t = [], [], 0.0
+    parts, filt = [], []
+    for k, (s, e) in enumerate(segs):
+        starts.append(round(t, 3))
+        for w in d["transcription"]:
+            ws, we = w["offsets"]["from"] / 1000, w["offsets"]["to"] / 1000
+            if s - 0.02 <= ws < e:
+                words.append({"text": w["text"], "offsets": {"from": int((ws - s + t) * 1000), "to": int((min(we, e) - s + t) * 1000)}})
+        filt.append(f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={e - s - 0.05:.3f}:d=0.05,apad=pad_dur={gap}[a{k}]")
+        parts.append(f"[a{k}]")
+        t += (e - s) + gap
+    fc = ";".join(filt) + ";" + "".join(parts) + f"concat=n={len(segs)}:v=0:a=1[out]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / "audio" / f"audio{src}.mp3"), "-filter_complex", fc,
+                    "-map", "[out]", "-ar", "44100", "-b:a", "192k", str(ROOT / "audio" / f"audio{out}.mp3")], check=True)
+    (ROOT / "audio" / f"audio{out}.words.json").write_text(json.dumps({"transcription": words}, ensure_ascii=False), encoding="utf-8")
+    return starts, round(t - gap, 3)

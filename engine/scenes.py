@@ -161,3 +161,32 @@ def light_scene(extra=(), kind="dawn"):
            {"k": "dune", "y": 760, "amp": 30, "color": "#E3C192", "seed": 3},
            {"k": "dune", "y": 870, "amp": 40, "color": "#D8AE7A", "seed": 6, "ridge": True}]
     return it + list(extra)
+
+
+# ---------------------------------------------------------------- Khandaq
+def DIGGER(x, y=1000, outfit="bedouin", s=1.0, flip=False, p=1.3, ph=0.0, tool="pickaxe", hold=None):
+    """terrassier : corps qui plonge à chaque frappe, outil qui tourne autour des mains, poussière à l'impact"""
+    sg = -1 if flip else 1
+    hx, hy = x + sg * 58 * s, y - 166 * s                       # mains (pose dig)
+    out = [P(x, y, outfit, "dig", s=s, flip=flip, hold=hold, anim=A("dig", p=p, ph=ph, a=6 * s))]
+    a0, a = (100, 130) if not flip else (-100, -130)
+    out.append({"k": tool, "x": hx, "y": hy, "s": s, "rot": 0, "flip": flip,
+                "anim": A("swing", p=p, ph=ph, a0=a0, a=a, pad=230)})
+    out.append({"k": "dust", "x": x + sg * 150 * s, "y": y + 10, "s": 0.8 * s, "n": 7, "seed": int(x) % 13,
+                "anim": A("puff", p=p, ph=ph, pivot="center", pad=40)})
+    return out
+
+
+def HAULER(x, y=1000, outfit="man", s=1.0, flip=False, vx=40, p=1.0):
+    """porteur de couffin qui marche"""
+    return P(x, y, outfit, "haul", s=s, flip=flip, hold="basket", anim=A("walk", vx=vx, p=p, a=4))
+
+
+def trench_scene(people=(), extra=(), kind="day", y=900, d=130, front=True):
+    it = sky_day(kind, sun=(860, 290), seed=4)
+    it += [{"k": "mountains", "y": 760, "color": "#C9A07E" if kind == "day" else "#B98E74", "peaks": [[200, 230, 560], [860, 260, 600]], "seed": 4},
+           {"k": "trench", "y": y, "d": d, "part": "back"}]
+    it += list(people)
+    if front:
+        it.append({"k": "trench", "y": y, "d": d, "part": "front"})
+    return it + list(extra)
