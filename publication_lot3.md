@@ -54,6 +54,17 @@ l'utilisateur publie à la main aux mêmes heures (heure de Casablanca).
 | 4 | lun. 7 déc. | 10:00 | `reels/reel7_khandaq_p4.mp4` |
 | 5 | lun. 7 déc. | 18:00 | `reels/reel7_khandaq_p5.mp4` |
 
+Programmé dans Metricool le 2026-12-05 à 18:56 (`draft:false`). Deux posts par Part, car YouTube refuse la couverture
+personnalisée (chaîne non vérifiée) : TikTok + Facebook avec couverture, YouTube seul sans couverture.
+
+| Part | uuid TikTok + Facebook | uuid YouTube |
+|---|---|---|
+| 1 | 6409231756304336089 | -1470851607539660368 |
+| 2 | 1986842316426264689 | 3357588601936495596 |
+| 3 | -4787894383981214537 | 6527908554054126656 |
+| 4 | 3300940643616573751 | -4567887122593003544 |
+| 5 | 5132540473820859800 | 5979891574564342544 |
+
 Pourquoi ces heures : TikTok (le réseau qui rapporte) a ses pics à 10, 12 et 18-19 h ; Facebook a déjà Nima à 10:00 et
 Kibr à 18:00 le dimanche, d'où 12 / 15 / 20 h ce jour-là pour garder 2 h entre deux posts. Lundi, un créneau
 (14:00 ou 15:00) reste libre pour un nouveau contenu.
