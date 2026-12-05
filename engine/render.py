@@ -260,6 +260,13 @@ class Reel:
         elif t == "rise":
             k = ease_out((tl - an.get("at", 0.3)) / 0.8)
             dy = (1 - k) * an.get("a", 60); alpha = k
+        if t == "wipe":  # tracé qui se dessine de droite à gauche
+            k = ease((tl - an.get("at", 0.0)) / an.get("d", 1.2))
+            if k <= 0:
+                return
+            if k < 1:
+                ow = im.width; cw = max(1, int(ow * k))
+                im = im.crop((ow - cw, 0, ow, im.height)); bx += ow - cw
         if alpha <= 0.02:
             return
         ix, iy = math.floor(dx), math.floor(dy)

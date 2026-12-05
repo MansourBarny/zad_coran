@@ -548,8 +548,28 @@ function bigtext(o) { // grand mot dans le ciel (ouverture)
   return `<g transform="translate(${o.x || 540} ${o.y})"><text x="0" y="0" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${fs}" direction="rtl" fill="${o.stroke || '#FFFDF8'}" stroke="${o.stroke || '#FFFDF8'}" stroke-width="${fs * .16}" stroke-linejoin="round">${o.text}</text><text x="0" y="0" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="${fs}" direction="rtl" fill="${o.color || C.maroon}">${o.text}</text></g>`;
 }
 
+function medmap(o) { // carte de Médine : ville au centre, حرّة à l'est, l'ouest et au sud, nord ouvert
+  const cx = o.x || 540, cy = o.y || 760, R = rng(o.seed || 4);
+  let s = `<g transform="translate(${cx} ${cy})"><path d="M-420 -380Q-430 0 -416 380L416 392Q430 0 420 -372Z" fill="#F1E2C3"/><path d="M-420 -380Q-430 0 -416 380L416 392Q430 0 420 -372Z" fill="none" stroke="#C9A877" stroke-width="10"/>`;
+  const lava = (x, y, w, h) => { let b = `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#5B4A44"/>`; for (let i = 0; i < 26; i++) b += `<circle cx="${x + (R() - .5) * w * 1.6}" cy="${y + (R() - .5) * h * 1.6}" r="${4 + R() * 7}" fill="#3E322E"/>`; return b; };
+  s += lava(-300, 60, 90, 230) + lava(300, 60, 90, 230) + lava(0, 300, 260, 70);
+  for (const [x, y] of [[-300, 60], [300, 60], [0, 300]]) s += `<text x="${x}" y="${y + 12}" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="40" fill="#FBEFD0">حَرّة</text>`;
+  for (let i = 0; i < 16; i++) { const x = (R() - .5) * 200, y = (R() - .5) * 140 + 40; s += `<rect x="${x}" y="${y}" width="${20 + R() * 16}" height="${18 + R() * 12}" fill="#C9A06E" stroke="#A87F4E" stroke-width="2"/>`; }
+  s += `<text x="0" y="150" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="44" fill="${C.maroon}">المدينة</text>`;
+  s += `<text x="0" y="-300" text-anchor="middle" font-family="Naskh" font-weight="700" font-size="40" fill="#8A6236">الشمال ↑</text>`;
+  return s + `</g>`;
+}
+function maptrench(o) { // tracé du fossé au nord de la ville
+  const cx = o.x || 540, cy = o.y || 760;
+  return `<g transform="translate(${cx} ${cy})"><path d="M-250 -150Q0 -230 250 -150" stroke="#6B3B22" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-250 -150Q0 -230 250 -150" stroke="#C0703A" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="20 14"/></g>`;
+}
+function arrow(o) { // flèche (ennemi qui arrive)
+  const s = o.s || 1, col = o.color || '#A8423A';
+  return `<g transform="translate(${o.x} ${o.y}) rotate(${o.rot || 0}) scale(${s})"><path d="M0 -120V0" stroke="${col}" stroke-width="18" stroke-linecap="round"/><path d="M-34 -10L0 40L34 -10Z" fill="${col}"/></g>`;
+}
+
 // ---------------------------------------------------------------- registry
-const KIT = { sky, sunglow, sun, moon, stars, cloud, birds, mountains, dune, ground, floor, palm, bush, rocks, house, oldMosque, haram, mataf, kaaba, interior, windowArch, lantern, glow, rays, rug, tent, camel, sheep, flock, bubble, label, coins, bag, bowl, cloth, book, stamp, person, hands, crowd, nabawi, well, grave, market, nur, sparkles, aqsa, arc, buraq, plane, stonewall, ring, rope, tree, sapling, river, flowers, palace, goldwall, gems, streaks, trench, pickaxe, shovel, basket, dust, boulder, fire, pot, steam, oven, banner, spears, hunger, bigtext };
+const KIT = { sky, sunglow, sun, moon, stars, cloud, birds, mountains, dune, ground, floor, palm, bush, rocks, house, oldMosque, haram, mataf, kaaba, interior, windowArch, lantern, glow, rays, rug, tent, camel, sheep, flock, bubble, label, coins, bag, bowl, cloth, book, stamp, person, hands, crowd, nabawi, well, grave, market, nur, sparkles, aqsa, arc, buraq, plane, stonewall, ring, rope, tree, sapling, river, flowers, palace, goldwall, gems, streaks, trench, pickaxe, shovel, basket, dust, boulder, fire, pot, steam, oven, banner, spears, hunger, bigtext, medmap, maptrench, arrow };
 function itemSVG(it) { const f = KIT[it.k]; if (!f) throw new Error('unknown item ' + it.k); return f(it); }
 
 // Render a list of items into the stage at panel size; returns tight bbox (panel coords)
