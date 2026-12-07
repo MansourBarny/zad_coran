@@ -12,11 +12,12 @@ Facebook, et ne feront pas doublon si Instagram est reconnecté. Tawhid (Chaaraw
 | dim. 6 déc. | 12:00 | Khandaq Part 1 | `reels/reel7_khandaq_p1.mp4` | `covers/reel7_khandaq_p1_cover.jpg` |
 | dim. 6 déc. | 15:00 | Khandaq Part 2 | `reels/reel7_khandaq_p2.mp4` | `covers/reel7_khandaq_p2_cover.jpg` |
 | dim. 6 déc. | 20:00 | Khandaq Part 3 | `reels/reel7_khandaq_p3.mp4` | `covers/reel7_khandaq_p3_cover.jpg` |
-| lun. 7 déc. | 10:00 | Khandaq Part 4 | `reels/reel7_khandaq_p4.mp4` | `covers/reel7_khandaq_p4_cover.jpg` |
-| lun. 7 déc. | 14:00 | Nima (Chaarawi, 0:18) | `reels/reel4_nima.mp4` | `covers/reel4_nima_cover.jpg` |
+| lun. 7 déc. | 14:00 | Khandaq Part 4 | `reels/reel7_khandaq_p4.mp4` | `covers/reel7_khandaq_p4_cover.jpg` |
+| lun. 7 déc. | 10:00 | Nima (Chaarawi, 0:18) | `reels/reel4_nima.mp4` | `covers/reel4_nima_cover.jpg` |
 | lun. 7 déc. | 18:00 | Khandaq Part 5 | `reels/reel7_khandaq_p5.mp4` | `covers/reel7_khandaq_p5_cover.jpg` |
 | mar. 8 déc. | 10:00 | Kibr (Chaarawi, 0:40) | `reels/reel6_kibr.mp4` | `covers/reel6_kibr_cover.jpg` |
 
+Lun. 7 déc. à 10:00 : l'utilisateur a demandé Nima ; Nima et la Part 4 échangent leurs créneaux (Nima 10:00, P4 14:00).
 Rythme : 3 par jour dimanche et lundi ; mardi 18:00 reste libre pour le prochain audio.
 À chaque post : choisir la couverture dans « Modifier la couverture » → « Ajouter depuis la pellicule », coller la
 légende, puis écrire le premier commentaire juste après la publication.
@@ -87,7 +88,7 @@ Premier commentaire :
 تابِع @zad_coran حتى لا يفوتك Part 4 🔔
 ```
 
-## lun. 7 déc. 10:00 — Khandaq Part 4
+## lun. 7 déc. 14:00 — Khandaq Part 4
 
 Vidéo `reels/reel7_khandaq_p4.mp4`, couverture `covers/reel7_khandaq_p4_cover.jpg`.
 
@@ -109,7 +110,7 @@ Premier commentaire :
 تابِع @zad_coran حتى لا يفوتك Part 5 🔔
 ```
 
-## lun. 7 déc. 14:00 — Nima (Chaarawi, 0:18)
+## lun. 7 déc. 10:00 — Nima (Chaarawi, 0:18)
 
 Vidéo `reels/reel4_nima.mp4`, couverture `covers/reel4_nima_cover.jpg`.
 
