@@ -15,9 +15,10 @@ Facebook, et ne feront pas doublon si Instagram est reconnecté. Tawhid (Chaaraw
 | lun. 7 déc. | 18:00 | Khandaq Part 4 | `reels/reel7_khandaq_p4.mp4` | `covers/reel7_khandaq_p4_cover.jpg` |
 | lun. 7 déc. | 10:00 | Nima (Chaarawi, 0:18) | `reels/reel4_nima.mp4` | `covers/reel4_nima_cover.jpg` |
 | lun. 7 déc. | 21:00 | Khandaq Part 5 | `reels/reel7_khandaq_p5.mp4` | `covers/reel7_khandaq_p5_cover.jpg` |
-| mar. 8 déc. | 10:00 | Kibr (Chaarawi, 0:40) | `reels/reel6_kibr.mp4` | `covers/reel6_kibr_cover.jpg` |
+| mar. 8 déc. | 11:35 | Kibr (Chaarawi, 0:40) | `reels/reel6_kibr.mp4` | `covers/reel6_kibr_cover.jpg` |
 
 Lun. 7 déc. à 10:00 : l'utilisateur a demandé Nima ; Nima et la Part 4 échangent leurs créneaux (Nima 10:00, P4 14:00). À 17:48, la Part 4 n'avait pas été demandée : P4 passe à 18:00, P5 à 21:00 (ordre de la série gardé).
+Mar. 8 déc. : Kibr donné à 11:35 à la demande de l'utilisateur. Après lui, plus aucun reel en réserve pour Instagram.
 Rythme : 3 par jour dimanche et lundi ; mardi 18:00 reste libre pour le prochain audio.
 À chaque post : choisir la couverture dans « Modifier la couverture » → « Ajouter depuis la pellicule », coller la
 légende, puis écrire le premier commentaire juste après la publication.
@@ -156,7 +157,7 @@ Premier commentaire :
 تابِع @zad_coran لقصة جديدة كل يوم 🔔
 ```
 
-## mar. 8 déc. 10:00 — Kibr (Chaarawi, 0:40)
+## mar. 8 déc. 11:35 — Kibr (Chaarawi, 0:40)
 
 Vidéo `reels/reel6_kibr.mp4`, couverture `covers/reel6_kibr_cover.jpg`.
 
