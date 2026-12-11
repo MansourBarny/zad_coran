@@ -1,5 +1,7 @@
 # CLAUDE.md — projet « zad_coran » (زادك للآخرة)
 
+> **ARCHIVÉ le 2026-12-11** (tag Git `archive-zad-coran-2026-12-11`). Les comptes @zad_coran (Instagram, TikTok, Facebook, YouTube) deviennent ceux de la librairie en ligne **مِداد السَّلَف — Maktabat Midad as-Salaf**. Le nouveau projet est dans `C:\Users\Moi\Documents\Midad_as-Salaf` : y travailler, pas ici. Le projet frère `nour/` (@nourun.alaa.nour) n'est pas concerné.
+
 Ce fichier est la mémoire du projet : Claude Code le lit automatiquement quand une session s'ouvre dans ce dossier (`C:\Users\Moi\Documents\zad_coran`). Le tenir à jour à la fin de chaque séance de travail (section « Journal »), puis commit + push.
 
 **Git (décision de l'utilisateur, 2026-12-02)** : chaque commit est fusionné dans `main` et poussé **sans redemander**, y compris quand la session travaille sur une branche `claude/…` (avance rapide de la branche vers `main`).

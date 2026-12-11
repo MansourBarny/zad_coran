@@ -1,5 +1,7 @@
 # zad_coran — reels « زادك للآخرة »
 
+> **ARCHIVÉ le 2026-12-11** — tag `archive-zad-coran-2026-12-11`. Les comptes @zad_coran passent à la librairie en ligne **مِداد السَّلَف (Midad as-Salaf)**, nouveau projet dans `Documents\Midad_as-Salaf`.
+
 Reels islamiques animés pour Instagram et TikTok ([@zad_coran](https://www.instagram.com/zad_coran/)) : fond crème, titres bordeaux, sous-titres arabes mot par mot, illustrations flat sans visages. Le Prophète ﷺ et les autres prophètes n'apparaissent que sous forme de lumière (نور).
 
 - **[CLAUDE.md](CLAUDE.md)** — la mémoire du projet : règles, accès, outils, marche à suivre pour un nouvel audio, journal.
